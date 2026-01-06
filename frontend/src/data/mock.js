@@ -60,19 +60,19 @@ Aqui, você não é apenas mais um horário na agenda. Você é o protagonista d
 };
 
 export const locationData = {
-  address: "Rua das Artes, 123 - Centro",
-  city: "São Paulo, SP",
-  postalCode: "CEP: 01310-100",
-  fullAddress: "Rua das Artes, 123 - Centro, São Paulo - SP, 01310-100",
-  mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0976951333286!2d-46.65390908502164!3d-23.56509568468092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1629900000000!5m2!1spt-BR!2sbr"
+  address: "R. Prof. João de Oliveira Torres, 405",
+  city: "Jardim Anália Franco, São Paulo - SP",
+  postalCode: "CEP: 03337-010",
+  fullAddress: "R. Prof. João de Oliveira Torres, 405 - Jardim Anália Franco, São Paulo - SP, 03337-010",
+  mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.5!2d-46.56!3d-23.56!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5fb2c15797a7%3A0x123456789!2sR.%20Prof.%20Jo%C3%A3o%20de%20Oliveira%20Torres%2C%20405%20-%20Jardim%20An%C3%A1lia%20Franco%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1629900000000!5m2!1spt-BR!2sbr"
 };
 
 export const contactData = {
-  phone: "+55 11 99999-9999",
-  whatsapp: "5511999999999",
-  email: "contato@ubiratanamorimart.com.br",
-  instagram: "@ubiratanamorimart",
-  facebook: "ubiratanamorimart"
+  phone: "(11) 99004-7930",
+  whatsapp: "5511990047930",
+  email: "ubiratanamorimtattoo@gmail.com",
+  instagram: "@ubiratanamorimtattoo",
+  facebook: "ubiratanamorimtattoo"
 };
 
 export const navigationLinks = [
