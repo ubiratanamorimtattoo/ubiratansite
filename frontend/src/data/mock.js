@@ -10,8 +10,8 @@ export const heroSlides = [
   },
   {
     id: 2,
-    type: "image",
-    image: "https://images.unsplash.com/photo-1605647533135-51b5906087d0?auto=format&fit=crop&w=1920&q=80",
+    type: "video",
+    video: "/video-banner2.webm",
     title: "Cada Traço Conta uma História",
     subtitle: "Precisão e dedicação em cada trabalho"
   },
