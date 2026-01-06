@@ -4,7 +4,7 @@ export const heroSlides = [
   {
     id: 1,
     type: "video",
-    video: "/video-banner.mp4",
+    video: "/video-banner.webm",
     title: "Arte, Expressão e Técnica",
     subtitle: "Transformando ideias em arte permanente"
   },
