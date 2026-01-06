@@ -51,12 +51,12 @@ export const tattooCategories = [
 export const aboutData = {
   title: "Sobre o Estúdio",
   subtitle: "Ubiratan Amorim",
-  description: `Com mais de 15 anos de experiência, Ubiratan Amorim transformou sua paixão pela arte em um estúdio referência em tatuagem. Cada trabalho é tratado como uma obra de arte única, combinando técnica apurada com sensibilidade artística.
+  description: `Você já sentiu o medo de confiar sua pele a alguém e o resultado não ser o que você sonhou? Nós entendemos que uma tatuagem não é apenas um desenho; é a materialização de um momento, de uma conquista ou de uma identidade.
 
-Nosso compromisso é entregar não apenas uma tatuagem, mas uma experiência completa de confiança, higiene e excelência. Utilizamos equipamentos de última geração e materiais descartáveis de alta qualidade, garantindo segurança e resultados impecáveis.
+Com mais de 30 prêmios em convenções nacionais e internacionais, Ubiratan Amorim fundou seu studio baseado em um conceito Private: atendimento exclusivo, focado nos mínimos detalhes e na biossegurança absoluta. O que começou na zona leste de São Paulo hoje é um dos maiores complexos de tatuagem do país, unindo luxo, arte e técnica de alta performance.
 
-Acreditamos que cada cliente carrega uma história que merece ser eternizada na pele com respeito e dedicação.`,
-  image: "https://images.pexels.com/photos/1304469/pexels-photo-1304469.jpeg?auto=compress&cs=tinysrgb&w=800"
+Aqui, você não é apenas mais um horário na agenda. Você é o protagonista de uma obra de arte única, executada com os melhores insumos do mercado e por artistas que dominam a anatomia e a durabilidade do pigmento na pele.`,
+  image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/4k5txjgc_3627e775-cffa-44a3-85de-139bbad52e51.jpg"
 };
 
 export const locationData = {
