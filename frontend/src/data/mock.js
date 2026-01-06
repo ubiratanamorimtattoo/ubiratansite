@@ -17,8 +17,8 @@ export const heroSlides = [
   },
   {
     id: 3,
-    type: "image",
-    image: "https://images.unsplash.com/photo-1604449325317-4967c715538a?auto=format&fit=crop&w=1920&q=80",
+    type: "video",
+    video: "/video-banner3.webm",
     title: "Sua Pele, Nossa Tela",
     subtitle: "Arte que dura para sempre"
   }
