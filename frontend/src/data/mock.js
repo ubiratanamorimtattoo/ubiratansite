@@ -3,18 +3,21 @@
 export const heroSlides = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1552627019-947c3789ffb5?auto=format&fit=crop&w=1920&q=80",
+    type: "video",
+    video: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/mvike13v_C%C3%B3pia%20de%20IMG_7217%20%281%29.MOV",
     title: "Arte, Expressão e Técnica",
     subtitle: "Transformando ideias em arte permanente"
   },
   {
     id: 2,
+    type: "image",
     image: "https://images.unsplash.com/photo-1605647533135-51b5906087d0?auto=format&fit=crop&w=1920&q=80",
     title: "Cada Traço Conta uma História",
     subtitle: "Precisão e dedicação em cada trabalho"
   },
   {
     id: 3,
+    type: "image",
     image: "https://images.unsplash.com/photo-1604449325317-4967c715538a?auto=format&fit=crop&w=1920&q=80",
     title: "Sua Pele, Nossa Tela",
     subtitle: "Arte que dura para sempre"
