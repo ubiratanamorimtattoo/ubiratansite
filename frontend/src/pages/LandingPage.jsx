@@ -105,13 +105,24 @@ const HeroCarousel = () => {
           key={slide.id}
           className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlide ? 'opacity-100' : 'opacity-0'}`}
         >
-          {/* Background Image */}
+          {/* Background - Video or Image */}
           <div className="absolute inset-0">
-            <img
-              src={slide.image}
-              alt={slide.title}
-              className="w-full h-full object-cover filter grayscale"
-            />
+            {slide.type === 'video' ? (
+              <video
+                src={slide.video}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover filter grayscale"
+              />
+            ) : (
+              <img
+                src={slide.image}
+                alt={slide.title}
+                className="w-full h-full object-cover filter grayscale"
+              />
+            )}
             <div className="absolute inset-0 bg-black/60" />
           </div>
 
