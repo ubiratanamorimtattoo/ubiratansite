@@ -4,7 +4,7 @@ export const heroSlides = [
   {
     id: 1,
     type: "video",
-    video: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/mvike13v_C%C3%B3pia%20de%20IMG_7217%20%281%29.MOV",
+    video: "/video-banner.mp4",
     title: "Arte, Expressão e Técnica",
     subtitle: "Transformando ideias em arte permanente"
   },
