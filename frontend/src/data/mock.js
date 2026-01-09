@@ -43,7 +43,7 @@ export const tattooCategories = [
     id: 3,
     name: "Colorido",
     description: "Cores vibrantes e composições que dão vida às suas ideias",
-    image: "https://images.unsplash.com/photo-1651692883249-ed36b3523419?auto=format&fit=crop&w=800&q=80",
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/nhzk2wwk_IMG_0602.JPG",
     whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Colorida."
   }
 ];
