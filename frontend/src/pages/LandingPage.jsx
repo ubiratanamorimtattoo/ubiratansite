@@ -451,7 +451,7 @@ const Footer = () => {
                 <Facebook size={20} />
               </a>
               <a
-                href={`https://wa.me/${contactData.whatsapp}`}
+                href={`https://api.whatsapp.com/send?phone=${contactData.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-black text-white hover:bg-gray-800 transition-colors"
