@@ -452,7 +452,7 @@ const Footer = () => {
                 <Instagram size={20} />
               </a>
               <a
-                href={`https://facebook.com/${contactData.facebook}`}
+                href={`https://www.facebook.com/${contactData.facebook}/?locale=pt_BR`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-black text-white hover:bg-gray-800 transition-colors"
