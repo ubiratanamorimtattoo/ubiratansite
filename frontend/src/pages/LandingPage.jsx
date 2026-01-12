@@ -443,7 +443,7 @@ const Footer = () => {
             {/* Social Links */}
             <div className="flex gap-4">
               <a
-                href={`https://instagram.com/${contactData.instagram.replace('@', '')}`}
+                href={`https://www.instagram.com/${contactData.instagram}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-black text-white hover:bg-gray-800 transition-colors"
