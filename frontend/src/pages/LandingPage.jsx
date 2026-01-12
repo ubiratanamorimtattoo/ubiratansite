@@ -40,12 +40,12 @@ const Header = () => {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8" translate="no">
           {navigationLinks.map((link) => (
             <button
               key={link.id}
               onClick={() => scrollToSection(link.href)}
-              className="text-white/80 hover:text-white text-sm uppercase tracking-widest transition-colors duration-300"
+              className="text-white/80 hover:text-white text-sm uppercase tracking-widest transition-colors duration-300 notranslate"
             >
               {link.label}
             </button>
@@ -64,12 +64,12 @@ const Header = () => {
 
       {/* Mobile Navigation */}
       <div className={`lg:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-sm transition-all duration-300 overflow-hidden ${isMenuOpen ? 'max-h-screen' : 'max-h-0'}`}>
-        <nav className="container-custom py-6 flex flex-col gap-4">
+        <nav className="container-custom py-6 flex flex-col gap-4" translate="no">
           {navigationLinks.map((link) => (
             <button
               key={link.id}
               onClick={() => scrollToSection(link.href)}
-              className="text-white/80 hover:text-white text-left py-2 uppercase tracking-widest transition-colors duration-300"
+              className="text-white/80 hover:text-white text-left py-2 uppercase tracking-widest transition-colors duration-300 notranslate"
             >
               {link.label}
             </button>
