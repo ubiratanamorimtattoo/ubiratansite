@@ -443,18 +443,18 @@ const Footer = () => {
             {/* Social Links */}
             <div className="flex gap-4">
               <a
-                href={`https://www.instagram.com/${contactData.instagram}`}
+                href="https://www.instagram.com/ubiratantattoostudio/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="p-3 bg-black text-white hover:bg-gray-800 transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram size={20} />
               </a>
               <a
-                href={`https://www.facebook.com/${contactData.facebook}/?locale=pt_BR`}
+                href="https://www.facebook.com/ubiratantattoostudio/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="p-3 bg-black text-white hover:bg-gray-800 transition-colors"
                 aria-label="Facebook"
               >
@@ -463,7 +463,7 @@ const Footer = () => {
               <a
                 href={`https://api.whatsapp.com/send?phone=${contactData.whatsapp}`}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="p-3 bg-black text-white hover:bg-gray-800 transition-colors"
                 aria-label="WhatsApp"
               >
