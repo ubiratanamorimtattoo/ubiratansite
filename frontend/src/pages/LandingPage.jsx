@@ -145,7 +145,7 @@ const HeroCarousel = () => {
       </button>
 
       {/* Dots Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
+      <div className="absolute bottom-16 md:bottom-20 left-1/2 -translate-x-1/2 flex gap-3">
         {heroSlides.map((_, index) => (
           <button
             key={index}
