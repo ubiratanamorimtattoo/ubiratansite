@@ -36,7 +36,7 @@ const Header = () => {
       <div className="container-custom flex items-center justify-between py-4">
         {/* Logo */}
         <a href="#home" className="font-serif text-2xl md:text-3xl font-bold text-white tracking-wide">
-          Ubiratan Amorim
+          Ubiratan Studio
         </a>
 
         {/* Desktop Navigation */}
