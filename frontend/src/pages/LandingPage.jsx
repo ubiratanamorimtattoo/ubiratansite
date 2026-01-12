@@ -425,34 +425,20 @@ const Tour360Section = () => {
           </p>
         </div>
 
-        {/* Video/Embed Placeholder */}
-        <div className="relative aspect-video max-w-5xl mx-auto bg-gray-900 overflow-hidden group">
-          {/* Placeholder Background */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <img
-              src="https://images.pexels.com/photos/955938/pexels-photo-955938.jpeg?auto=compress&cs=tinysrgb&w=1280"
-              alt="Tour do Estúdio"
-              className="w-full h-full object-cover filter grayscale opacity-50"
-            />
-          </div>
-
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center">
-            <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 cursor-pointer border border-white/30">
-              <Play size={32} className="text-white ml-1" />
-            </div>
-            <p className="text-white/80 text-lg">Tour em breve disponível</p>
-            <p className="text-white/50 text-sm mt-2">Clique para assistir quando disponível</p>
-          </div>
-
-          {/* Border Decoration */}
-          <div className="absolute inset-4 border border-white/20 pointer-events-none" />
+        {/* Google Maps 360 Tour */}
+        <div className="relative aspect-video max-w-5xl mx-auto overflow-hidden">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!4v1767975707276!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQzloUFBCaGdF!2m2!1d-23.55610781737393!2d-46.56317590472408!3f336.73!4f-3.1899999999999977!5f0.7820865974627469" 
+            width="100%" 
+            height="100%" 
+            style={{ border: 0 }}
+            allowFullScreen="" 
+            loading="lazy" 
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Tour Virtual 360° do Estúdio"
+            className="absolute inset-0 w-full h-full"
+          />
         </div>
-
-        {/* Note */}
-        <p className="text-center text-white/40 text-sm mt-8">
-          * Espaço reservado para tour virtual 360° (YouTube, Matterport ou similar)
-        </p>
       </div>
     </section>
   );
