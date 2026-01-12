@@ -114,13 +114,13 @@ const HeroCarousel = () => {
                 loop
                 muted
                 playsInline
-                className="w-full h-full object-cover filter grayscale"
+                className="w-full h-full object-cover"
               />
             ) : (
               <img
                 src={slide.image}
                 alt={slide.title}
-                className="w-full h-full object-cover filter grayscale"
+                className="w-full h-full object-cover"
               />
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
