@@ -215,7 +215,7 @@ const TattooCategories = () => {
         {/* Carousel */}
         <div className="relative">
           {/* Main Carousel Container */}
-          <div className="relative h-[70vh] md:h-[80vh] max-h-[800px] overflow-hidden">
+          <div className="relative h-[70vh] md:h-[600px] lg:h-[650px] max-w-4xl mx-auto overflow-hidden">
             {tattooCategories.map((category, index) => (
               <div
                 key={category.id}
@@ -230,7 +230,7 @@ const TattooCategories = () => {
                   <img
                     src={category.image}
                     alt={category.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain md:object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                 </div>
