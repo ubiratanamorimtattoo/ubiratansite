@@ -100,7 +100,7 @@ export const contactData = {
   whatsapp: "5511990047930",
   email: "ubiratanamorimtattoo@gmail.com",
   instagram: "ubiratantattoostudio",
-  facebook: "ubiratanamorimtattoo"
+  facebook: "ubiratantattoostudio"
 };
 
 export const navigationLinks = [
