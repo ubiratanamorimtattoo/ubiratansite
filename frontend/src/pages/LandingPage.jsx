@@ -177,58 +177,119 @@ const HeroCarousel = () => {
   );
 };
 
-// Tattoo Categories Component
+// Tattoo Categories Carousel Component
 const TattooCategories = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
   const handleWhatsAppClick = (message) => {
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/${contactData.whatsapp}?text=${encodedMessage}`, '_blank');
   };
 
+  const nextSlide = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % tattooCategories.length);
+  }, []);
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev - 1 + tattooCategories.length) % tattooCategories.length);
+  };
+
+  useEffect(() => {
+    const timer = setInterval(nextSlide, 4000);
+    return () => clearInterval(timer);
+  }, [nextSlide]);
+
+  const currentCategory = tattooCategories[currentIndex];
+
   return (
-    <section id="estilos" className="py-24 md:py-32 bg-white">
+    <section id="estilos" className="py-24 md:py-32 bg-black">
       <div className="container-custom">
         {/* Section Header */}
-        <div className="text-center mb-16 md:mb-20">
-          <h2 className="font-serif text-3xl md:text-5xl text-black mb-4">Nossos Estilos</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+        <div className="text-center mb-12 md:mb-16">
+          <h2 className="font-serif text-3xl md:text-5xl text-white mb-4">Nossos Estilos</h2>
+          <p className="text-white/60 max-w-2xl mx-auto">
             Especializados em diferentes técnicas para transformar sua ideia em arte
           </p>
         </div>
 
-        {/* Categories Grid */}
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-          {tattooCategories.map((category) => (
-            <div
-              key={category.id}
-              className="group relative h-[500px] md:h-[600px] overflow-hidden cursor-pointer"
-            >
-              {/* Background Image */}
-              <div className="absolute inset-0">
-                <img
-                  src={category.image}
-                  alt={category.name}
-                  className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-black/50 group-hover:bg-black/70 transition-all duration-500" />
-              </div>
+        {/* Carousel */}
+        <div className="relative">
+          {/* Main Carousel Container */}
+          <div className="relative h-[70vh] md:h-[80vh] max-h-[800px] overflow-hidden">
+            {tattooCategories.map((category, index) => (
+              <div
+                key={category.id}
+                className={`absolute inset-0 transition-all duration-700 ${
+                  index === currentIndex 
+                    ? 'opacity-100 scale-100' 
+                    : 'opacity-0 scale-105'
+                }`}
+              >
+                {/* Background Image - COLORIDA */}
+                <div className="absolute inset-0">
+                  <img
+                    src={category.image}
+                    alt={category.name}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+                </div>
 
-              {/* Content */}
-              <div className="relative h-full flex flex-col justify-end p-8">
-                <h3 className="font-serif text-3xl md:text-4xl text-white mb-3">
-                  {category.name}
-                </h3>
-                <p className="text-white/70 mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  {category.description}
-                </p>
-                <Button
-                  onClick={() => handleWhatsAppClick(category.whatsappMessage)}
-                  className="bg-white text-black hover:bg-white/90 w-fit px-6 py-3 text-sm uppercase tracking-widest rounded-none opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500"
-                >
-                  Solicitar Orçamento
-                </Button>
+                {/* Content */}
+                <div className="relative h-full flex flex-col justify-end p-8 md:p-16">
+                  <div className="max-w-2xl">
+                    <span className="text-white/50 uppercase tracking-widest text-sm mb-2 block">
+                      {String(index + 1).padStart(2, '0')} / {String(tattooCategories.length).padStart(2, '0')}
+                    </span>
+                    <h3 className="font-serif text-4xl md:text-6xl lg:text-7xl text-white mb-4">
+                      {category.name}
+                    </h3>
+                    <p className="text-white/70 text-lg md:text-xl mb-8 max-w-lg">
+                      {category.description}
+                    </p>
+                    <Button
+                      onClick={() => handleWhatsAppClick(category.whatsappMessage)}
+                      className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
+                    >
+                      Solicitar Orçamento
+                    </Button>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          {/* Navigation Arrows */}
+          <button
+            onClick={prevSlide}
+            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2 z-10"
+            aria-label="Estilo anterior"
+          >
+            <ChevronLeft size={40} />
+          </button>
+          <button
+            onClick={nextSlide}
+            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2 z-10"
+            aria-label="Próximo estilo"
+          >
+            <ChevronRight size={40} />
+          </button>
+
+          {/* Dots/Progress Indicator */}
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+            {tattooCategories.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentIndex(index)}
+                className={`h-1 rounded-full transition-all duration-500 ${
+                  index === currentIndex 
+                    ? 'bg-white w-12' 
+                    : 'bg-white/30 w-6 hover:bg-white/50'
+                }`}
+                aria-label={`Ir para estilo ${index + 1}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
