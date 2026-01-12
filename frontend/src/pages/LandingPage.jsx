@@ -125,24 +125,6 @@ const HeroCarousel = () => {
             )}
             <div className="absolute inset-0 bg-black/60" />
           </div>
-
-          {/* Content */}
-          <div className="relative h-full flex items-center justify-center text-center px-4">
-            <div className="max-w-4xl">
-              <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight">
-                {slide.title}
-              </h1>
-              <p className="text-white/80 text-lg md:text-xl mb-8">
-                {slide.subtitle}
-              </p>
-              <Button
-                onClick={() => document.querySelector('#estilos').scrollIntoView({ behavior: 'smooth' })}
-                className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
-              >
-                Explorar Estilos
-              </Button>
-            </div>
-          </div>
         </div>
       ))}
 
