@@ -204,14 +204,6 @@ const TattooCategories = () => {
   return (
     <section id="estilos" className="py-24 md:py-32 bg-black">
       <div className="container-custom">
-        {/* Section Header */}
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="font-serif text-3xl md:text-5xl text-white mb-4">Nossos Estilos</h2>
-          <p className="text-white/60 max-w-2xl mx-auto">
-            Especializados em diferentes técnicas para transformar sua ideia em arte
-          </p>
-        </div>
-
         {/* Carousel */}
         <div className="relative">
           {/* Main Carousel Container */}
