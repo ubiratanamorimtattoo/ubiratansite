@@ -511,9 +511,10 @@ const Footer = () => {
 
 // Floating WhatsApp Button Component
 const FloatingWhatsApp = () => {
+  const message = encodeURIComponent("Olá! Gostaria de mais informações sobre o estúdio.");
   return (
     <a
-      href={`https://wa.me/${contactData.whatsapp}?text=Olá! Gostaria de mais informações sobre o estúdio.`}
+      href={`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${message}`}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-50 p-4 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
