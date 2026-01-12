@@ -165,7 +165,7 @@ const TattooCategories = () => {
 
   const handleWhatsAppClick = (message) => {
     const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/${contactData.whatsapp}?text=${encodedMessage}`, '_blank');
+    window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodedMessage}`, '_blank');
   };
 
   const nextSlide = useCallback(() => {
