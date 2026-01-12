@@ -126,13 +126,13 @@ const HeroCarousel = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
           </div>
 
-          {/* Content - Posicionado na parte inferior */}
+          {/* Content - Posicionado na parte inferior e centralizado */}
           <div className="absolute bottom-32 md:bottom-40 left-0 right-0 px-8 md:px-16">
-            <div className="container-custom">
+            <div className="container-custom text-center">
               <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl text-white mb-4 leading-tight">
                 {slide.title}
               </h1>
-              <p className="text-white/80 text-base md:text-lg max-w-xl">
+              <p className="text-white/80 text-base md:text-lg max-w-xl mx-auto">
                 {slide.subtitle}
               </p>
             </div>
