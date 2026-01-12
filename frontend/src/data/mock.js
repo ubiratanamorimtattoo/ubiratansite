@@ -64,7 +64,7 @@ export const tattooCategories = [
     id: 6,
     name: "Mini Realismo",
     description: "Pequenas obras de arte com detalhes realistas em escala reduzida",
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/v58joyy0_IMG_5391.HEIC",
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/9xi2qiai_IMG_5391.jpg",
     whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Mini Realismo."
   },
   {
