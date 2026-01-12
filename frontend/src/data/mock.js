@@ -99,7 +99,7 @@ export const contactData = {
   phone: "(11) 99004-7930",
   whatsapp: "5511990047930",
   email: "ubiratanamorimtattoo@gmail.com",
-  instagram: "@ubiratanamorimtattoo",
+  instagram: "ubiratantattoostudio",
   facebook: "ubiratanamorimtattoo"
 };
 
