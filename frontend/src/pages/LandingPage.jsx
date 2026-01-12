@@ -238,9 +238,6 @@ const TattooCategories = () => {
                 {/* Content */}
                 <div className="relative h-full flex flex-col justify-end p-8 md:p-16">
                   <div className="max-w-2xl">
-                    <span className="text-white/50 uppercase tracking-widest text-sm mb-2 block">
-                      {String(index + 1).padStart(2, '0')} / {String(tattooCategories.length).padStart(2, '0')}
-                    </span>
                     <h3 className="font-serif text-4xl md:text-6xl lg:text-7xl text-white mb-4">
                       {category.name}
                     </h3>
