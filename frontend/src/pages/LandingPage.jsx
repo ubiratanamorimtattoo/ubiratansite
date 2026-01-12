@@ -299,7 +299,7 @@ const AboutSection = () => {
               <img
                 src={aboutData.image}
                 alt="Ubiratan Amorim"
-                className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-700"
+                className="w-full h-full object-cover"
               />
             </div>
             {/* Decorative Border */}
