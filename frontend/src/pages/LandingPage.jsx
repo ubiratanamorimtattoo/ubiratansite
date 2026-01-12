@@ -297,7 +297,7 @@ const AboutSection = () => {
             </div>
             <div className="mt-10">
               <Button
-                onClick={() => window.open(`https://wa.me/${contactData.whatsapp}?text=Olá! Gostaria de agendar uma consulta.`, '_blank')}
+                onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent('Olá! Gostaria de agendar uma consulta.')}`, '_blank')}
                 className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
               >
                 Agendar Consulta
