@@ -27,10 +27,10 @@ export const heroSlides = [
 export const tattooCategories = [
   {
     id: 1,
-    name: "Fine Line",
-    description: "Traços delicados e precisos para designs minimalistas e elegantes",
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/mu5d66ll_001.jpeg",
-    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Fine Line."
+    name: "Colorido",
+    description: "Cores vibrantes e composições que dão vida às suas ideias",
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/2eqt6svh_003.JPG",
+    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Colorida."
   },
   {
     id: 2,
@@ -41,10 +41,10 @@ export const tattooCategories = [
   },
   {
     id: 3,
-    name: "Colorido",
-    description: "Cores vibrantes e composições que dão vida às suas ideias",
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/2eqt6svh_003.JPG",
-    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Colorida."
+    name: "Fine Line",
+    description: "Traços delicados e precisos para designs minimalistas e elegantes",
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/mu5d66ll_001.jpeg",
+    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Fine Line."
   },
   {
     id: 4,
