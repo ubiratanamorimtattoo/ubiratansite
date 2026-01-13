@@ -198,8 +198,8 @@ const TattooCategories = () => {
               </div>
 
               {/* Overlay on hover */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-all duration-500 flex flex-col justify-end p-6">
-                <div className="transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-all duration-500 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100">
+                <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                   <h3 className="font-serif text-2xl md:text-3xl text-white mb-3">
                     {category.name}
                   </h3>
@@ -213,13 +213,6 @@ const TattooCategories = () => {
                     Solicitar Orçamento
                   </Button>
                 </div>
-              </div>
-
-              {/* Category name always visible */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent group-hover:opacity-0 transition-opacity duration-500">
-                <h3 className="font-serif text-xl text-white">
-                  {category.name}
-                </h3>
               </div>
             </div>
           ))}
