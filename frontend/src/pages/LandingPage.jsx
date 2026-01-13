@@ -193,7 +193,7 @@ const TattooCategories = () => {
                 <img
                   src={category.image}
                   alt={category.name}
-                  className="w-full h-full object-cover scale-150 group-hover:scale-[1.6] transition-transform duration-700"
+                  className="w-full h-full object-cover scale-[2] group-hover:scale-[2.1] transition-transform duration-700"
                 />
               </div>
 
