@@ -41,17 +41,17 @@ export const tattooCategories = [
   },
   {
     id: 3,
-    name: "Fine Line",
-    description: "Traços delicados e precisos para designs minimalistas e elegantes",
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/mu5d66ll_001.jpeg",
-    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Fine Line."
-  },
-  {
-    id: 4,
     name: "Desenho",
     description: "Personagens e ilustrações com estilo cartoon e cores vibrantes",
     image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/ma9jo4aa_DSC00350.JPG",
     whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem estilo Desenho."
+  },
+  {
+    id: 4,
+    name: "Fine Line",
+    description: "Traços delicados e precisos para designs minimalistas e elegantes",
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/mu5d66ll_001.jpeg",
+    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Fine Line."
   },
   {
     id: 5,
