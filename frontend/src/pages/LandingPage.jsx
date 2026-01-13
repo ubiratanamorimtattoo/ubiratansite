@@ -216,7 +216,7 @@ const TattooCategories = () => {
                   <img
                     src={category.image}
                     alt={category.name}
-                    className="w-full h-full object-contain scale-110"
+                    className="w-full h-full object-cover scale-125"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
                 </div>
