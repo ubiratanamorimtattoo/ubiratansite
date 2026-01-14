@@ -27,27 +27,45 @@ export const heroSlides = [
 export const tattooCategories = [
   {
     id: 1,
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/2eqt6svh_003.JPG"
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/2eqt6svh_003.JPG",
+    title: "Mickey Art",
+    instagramUrl: "https://www.instagram.com/p/DRLBEq6kiLA/",
+    description: "Foram 03 longos dias de evento pra se tornar real esse projetão. Sou grato a Deus por estar sempre comigo. Quero agradecer a minha equipe, que esteve sempre presente e me dando todo o suporte necessário. Agradecer a cada um que passou no Stand, que vibrou e emanou boas energias. A @theink.colors pelos excelentes pigmentos e materiais e claro, a @tattooweek por mais um ano incrível junto com a gente 🚀🙏🏾"
   },
   {
     id: 2,
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/80ctlnf5_005.JPG"
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/80ctlnf5_005.JPG",
+    title: "",
+    instagramUrl: "",
+    description: ""
   },
   {
     id: 3,
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/ma9jo4aa_DSC00350.JPG"
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/ma9jo4aa_DSC00350.JPG",
+    title: "",
+    instagramUrl: "",
+    description: ""
   },
   {
     id: 4,
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/uvlhty2i_copy_C704DA98-E910-40B8-A8B7-B9F1B83C9927.jpeg"
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/uvlhty2i_copy_C704DA98-E910-40B8-A8B7-B9F1B83C9927.jpeg",
+    title: "",
+    instagramUrl: "",
+    description: ""
   },
   {
     id: 5,
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/xur3c9mi_DSC01048.jpeg"
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/xur3c9mi_DSC01048.jpeg",
+    title: "",
+    instagramUrl: "",
+    description: ""
   },
   {
     id: 6,
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/kesyz92l_DSC01200.jpeg"
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/kesyz92l_DSC01200.jpeg",
+    title: "",
+    instagramUrl: "",
+    description: ""
   }
 ];
 
