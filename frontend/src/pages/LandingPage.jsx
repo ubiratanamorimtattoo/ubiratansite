@@ -391,6 +391,136 @@ const StylesCarousel = () => {
   );
 };
 
+// Tattoo School Section Component
+const TattooSchool = () => {
+  const [currentWork, setCurrentWork] = useState(0);
+
+  const nextWork = useCallback(() => {
+    setCurrentWork((prev) => (prev + 1) % studentWorks.length);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(nextWork, 3000);
+    return () => clearInterval(timer);
+  }, [nextWork]);
+
+  return (
+    <section id="escola" className="py-24 md:py-32 bg-black">
+      <div className="container-custom">
+        {/* Banner Section */}
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-20">
+          {/* Left - Text Content */}
+          <div className="order-2 lg:order-1">
+            <span className="text-white/50 uppercase tracking-widest text-sm mb-4 block">
+              Aprenda com os melhores
+            </span>
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+              {schoolData.title}
+            </h2>
+            <p className="text-2xl md:text-3xl text-white/80 font-light mb-6">
+              {schoolData.subtitle}
+            </p>
+            <p className="text-white/60 leading-relaxed mb-8 max-w-lg">
+              {schoolData.description}
+            </p>
+            <Button
+              onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(schoolData.whatsappMessage)}`, '_blank')}
+              className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
+            >
+              Quero Saber Mais
+            </Button>
+          </div>
+
+          {/* Right - Video */}
+          <div className="order-1 lg:order-2">
+            <div className="relative aspect-[9/16] max-h-[500px] mx-auto overflow-hidden">
+              <video
+                src={schoolData.video}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Student Works Carousel */}
+        <div>
+          <h3 className="font-serif text-2xl md:text-3xl text-white text-center mb-8">
+            Resultados dos Nossos Alunos
+          </h3>
+          
+          <div className="relative max-w-4xl mx-auto">
+            {/* Carousel */}
+            <div className="relative h-[400px] md:h-[500px] overflow-hidden">
+              {studentWorks.map((work, index) => (
+                <div
+                  key={work.id}
+                  className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ${
+                    index === currentWork 
+                      ? 'opacity-100 scale-100' 
+                      : 'opacity-0 scale-95'
+                  }`}
+                >
+                  <img
+                    src={work.image}
+                    alt={`Trabalho do aluno ${index + 1}`}
+                    className="max-w-full max-h-full object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Navigation Arrows */}
+            <button
+              onClick={() => setCurrentWork((prev) => (prev - 1 + studentWorks.length) % studentWorks.length)}
+              className="absolute left-0 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2"
+              aria-label="Trabalho anterior"
+            >
+              <ChevronLeft size={40} />
+            </button>
+            <button
+              onClick={() => setCurrentWork((prev) => (prev + 1) % studentWorks.length)}
+              className="absolute right-0 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2"
+              aria-label="Próximo trabalho"
+            >
+              <ChevronRight size={40} />
+            </button>
+
+            {/* Dots */}
+            <div className="flex justify-center gap-2 mt-6">
+              {studentWorks.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentWork(index)}
+                  className={`h-2 rounded-full transition-all duration-500 ${
+                    index === currentWork 
+                      ? 'bg-white w-8' 
+                      : 'bg-white/30 w-2 hover:bg-white/50'
+                  }`}
+                  aria-label={`Ver trabalho ${index + 1}`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* CTA Button */}
+          <div className="text-center mt-10">
+            <Button
+              onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(schoolData.whatsappMessage)}`, '_blank')}
+              className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
+            >
+              Comece Sua Jornada
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 // About Section Component
 const AboutSection = () => {
   return (
