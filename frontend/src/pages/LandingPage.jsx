@@ -171,48 +171,35 @@ const HeroCarousel = () => {
   );
 };
 
-// Tattoo Categories Grid Component
+// Tattoo Gallery Grid Component
 const TattooCategories = () => {
-  const handleWhatsAppClick = (message) => {
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodedMessage}`, '_blank');
-  };
-
   return (
     <section id="estilos" className="py-24 md:py-32 bg-black">
       <div className="container-custom">
-        {/* Categories Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {tattooCategories.map((category) => (
+        {/* Gallery Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          {tattooCategories.map((item) => (
             <div
-              key={category.id}
+              key={item.id}
               className="group relative overflow-hidden cursor-pointer bg-gray-900"
             >
               {/* Image */}
               <div className="aspect-[3/4] overflow-hidden">
                 <img
-                  src={category.image}
-                  alt={category.name}
-                  className="w-full h-full object-cover object-center scale-[1.6] group-hover:scale-[1.7] transition-transform duration-700"
+                  src={item.image}
+                  alt={`Tatuagem ${item.id}`}
+                  className="w-full h-full object-cover scale-[1.6] group-hover:scale-[1.7] transition-transform duration-700"
                 />
               </div>
 
-              {/* Overlay on hover */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-all duration-500 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100">
-                <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="font-serif text-2xl md:text-3xl text-white mb-3">
-                    {category.name}
-                  </h3>
-                  <p className="text-white/80 text-sm mb-4 hidden md:block">
-                    {category.description}
-                  </p>
-                  <Button
-                    onClick={() => handleWhatsAppClick(category.whatsappMessage)}
-                    className="bg-white text-black hover:bg-white/90 px-6 py-3 text-xs uppercase tracking-widest rounded-none"
-                  >
-                    Solicitar Orçamento
-                  </Button>
-                </div>
+              {/* Overlay on hover with button */}
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                <Button
+                  onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent('Olá! Gostaria de um orçamento para tatuagem.')}`, '_blank')}
+                  className="bg-white text-black hover:bg-white/90 px-6 py-3 text-xs uppercase tracking-widest rounded-none transform scale-90 group-hover:scale-100 transition-transform duration-500"
+                >
+                  Ver Mais
+                </Button>
               </div>
             </div>
           ))}
