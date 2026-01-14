@@ -137,8 +137,9 @@ export const contactData = {
 export const navigationLinks = [
   { id: 1, label: "Início", href: "#home" },
   { id: 2, label: "Estilos", href: "#estilos" },
-  { id: 3, label: "Sobre", href: "#sobre" },
-  { id: 4, label: "Localização", href: "#localizacao" },
-  { id: 5, label: "Tour 360", href: "#tour" },
-  { id: 6, label: "Contato", href: "#contato" }
+  { id: 3, label: "Escola", href: "#escola" },
+  { id: 4, label: "Sobre", href: "#sobre" },
+  { id: 5, label: "Localização", href: "#localizacao" },
+  { id: 6, label: "Tour 360", href: "#tour" },
+  { id: 7, label: "Contato", href: "#contato" }
 ];
