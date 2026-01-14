@@ -69,6 +69,11 @@ export const tattooCategories = [
   }
 ];
 
+// Carrossel de Estilos
+export const tattooStyles = [
+  // Aguardando fotos do usuário
+];
+
 export const aboutData = {
   title: "Sobre o Estúdio",
   subtitle: "Ubiratan Amorim",
