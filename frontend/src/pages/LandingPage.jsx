@@ -235,20 +235,20 @@ const TattooCategories = () => {
       {selectedTattoo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90" onClick={closeModal}>
           <div 
-            className="relative bg-gray-900 w-full max-w-5xl max-h-[90vh] overflow-hidden flex flex-col md:flex-row"
+            className="relative bg-gray-900 w-full max-w-5xl max-h-[90vh] overflow-y-auto md:overflow-hidden flex flex-col md:flex-row"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
               onClick={closeModal}
-              className="absolute top-4 right-4 z-10 text-white/60 hover:text-white transition-colors"
+              className="absolute top-4 right-4 z-10 text-white/60 hover:text-white transition-colors bg-black/50 rounded-full p-1"
               aria-label="Fechar"
             >
-              <X size={32} />
+              <X size={28} />
             </button>
 
             {/* Instagram Video Embed */}
-            <div className="w-full md:w-1/2 bg-black flex items-center justify-center min-h-[400px] md:min-h-[600px]">
+            <div className="w-full md:w-1/2 bg-black flex items-center justify-center min-h-[350px] md:min-h-[600px] flex-shrink-0">
               <iframe
                 src={getInstagramEmbedUrl(selectedTattoo.instagramUrl)}
                 width="100%"
@@ -257,22 +257,22 @@ const TattooCategories = () => {
                 scrolling="no"
                 allowTransparency="true"
                 allowFullScreen="true"
-                className="w-full h-full min-h-[400px] md:min-h-[600px]"
+                className="w-full h-full min-h-[350px] md:min-h-[600px]"
                 title="Instagram Video"
               />
             </div>
 
             {/* Content Side */}
-            <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
-              <h2 className="font-serif text-3xl md:text-4xl text-white mb-6">
+            <div className="w-full md:w-1/2 p-6 md:p-12 flex flex-col justify-center flex-shrink-0">
+              <h2 className="font-serif text-2xl md:text-4xl text-white mb-4 md:mb-6">
                 {selectedTattoo.title}
               </h2>
-              <p className="text-white/70 leading-relaxed mb-8">
+              <p className="text-white/70 leading-relaxed mb-6 md:mb-8 text-sm md:text-base">
                 {selectedTattoo.description}
               </p>
               <Button
                 onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent('Olá! Gostaria de um orçamento para tatuagem.')}`, '_blank')}
-                className="bg-white text-black hover:bg-white/90 px-8 py-4 text-sm uppercase tracking-widest rounded-none w-fit"
+                className="bg-white text-black hover:bg-white/90 px-6 md:px-8 py-4 text-sm uppercase tracking-widest rounded-none w-fit"
               >
                 Solicitar Orçamento
               </Button>
