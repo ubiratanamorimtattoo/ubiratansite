@@ -4,6 +4,7 @@ import { Button } from '../components/ui/button';
 import {
   heroSlides,
   tattooCategories,
+  tattooStyles,
   aboutData,
   locationData,
   contactData,
