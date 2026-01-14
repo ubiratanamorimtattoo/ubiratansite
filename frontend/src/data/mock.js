@@ -42,9 +42,9 @@ export const tattooCategories = [
   {
     id: 3,
     image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/ma9jo4aa_DSC00350.JPG",
-    title: "",
-    instagramUrl: "",
-    description: ""
+    title: "Super Mario para sempre na pele",
+    instagramUrl: "https://www.instagram.com/p/DOzBROSEjwa/",
+    description: "Uma homenagem clássica ao encanador mais amado dos videogames — Super Mario — eternizado na pele com cor, personalidade e nostalgia. Essa tattoo capta a energia dos jogos: aventura, superação e aquela sensação de voltar à infância toda vez que olha. Cada traço remete às fases, moedas, blocos e ao ícone que atravessou gerações e culturas. Não é só um personagem — é um símbolo de alegria, determinação e diversão ilimitada."
   },
   {
     id: 4,
