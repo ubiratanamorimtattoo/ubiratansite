@@ -79,6 +79,34 @@ export const tattooStyles = [
   }
 ];
 
+// Escola de Tattoo
+export const schoolData = {
+  title: "Ubiratan Tattoo School",
+  subtitle: "Transforme sua paixão em profissão",
+  description: "Aprenda a arte da tatuagem com quem entende. Mais de 30 prêmios em convenções, técnicas exclusivas e acompanhamento personalizado para você se tornar um artista completo.",
+  video: "/school-video.webm",
+  whatsappMessage: "Olá! Gostaria de saber mais sobre o curso da Ubiratan Tattoo School."
+};
+
+export const studentWorks = [
+  {
+    id: 1,
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/hwnfywvq_IMG_9827.jpg"
+  },
+  {
+    id: 2,
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/sef1g347_IMG_7954.jpg"
+  },
+  {
+    id: 3,
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/ebxcqn8j_IMG_8518.jpg"
+  },
+  {
+    id: 4,
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/hcpvqs4d_IMG_8516.jpg"
+  }
+];
+
 export const aboutData = {
   title: "Sobre o Estúdio",
   subtitle: "Ubiratan Amorim",
