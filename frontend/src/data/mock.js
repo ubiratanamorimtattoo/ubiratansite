@@ -71,7 +71,12 @@ export const tattooCategories = [
 
 // Carrossel de Estilos
 export const tattooStyles = [
-  // Aguardando fotos do usuário
+  {
+    id: 1,
+    name: "Fine Line",
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/cj1ovkww_001%20%281%29.JPG",
+    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem estilo Fine Line."
+  }
 ];
 
 export const aboutData = {
