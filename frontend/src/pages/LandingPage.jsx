@@ -5,6 +5,8 @@ import {
   heroSlides,
   tattooCategories,
   tattooStyles,
+  schoolData,
+  studentWorks,
   aboutData,
   locationData,
   contactData,
