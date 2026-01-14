@@ -63,9 +63,9 @@ export const tattooCategories = [
   {
     id: 6,
     image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/kesyz92l_DSC01200.jpeg",
-    title: "",
-    instagramUrl: "",
-    description: ""
+    title: "São Miguel Arcanjo – Protetor e Guerreiro",
+    instagramUrl: "https://www.instagram.com/reel/DSYNACFEklB/",
+    description: "Representando a força divina, a justiça e a proteção contra todo mal, a tatuagem de São Miguel Arcanjo carrega um significado profundo de fé e coragem. Com sua espada erguida e postura firme, ele simboliza a luta constante entre o bem e o mal, sendo o guardião daqueles que buscam proteção espiritual e equilíbrio.\n\nEssa tattoo vai além da arte: é um escudo espiritual, um lembrete diário de que a fé fortalece, protege e guia os caminhos. São Miguel Arcanjo representa a vitória da luz sobre as sombras, trazendo segurança, determinação e confiança para quem carrega sua imagem na pele."
   }
 ];
 
