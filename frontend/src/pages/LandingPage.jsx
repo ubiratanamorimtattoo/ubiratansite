@@ -188,7 +188,9 @@ const TattooCategories = () => {
   // Extrair o ID do post do Instagram para embed
   const getInstagramEmbedUrl = (url) => {
     if (!url) return '';
-    return `${url}embed`;
+    // Garante que a URL termina com / antes de adicionar embed
+    const cleanUrl = url.endsWith('/') ? url : `${url}/`;
+    return `${cleanUrl}embed/captioned/`;
   };
 
   return (
