@@ -27,52 +27,27 @@ export const heroSlides = [
 export const tattooCategories = [
   {
     id: 1,
-    name: "Colorido",
-    description: "Cores vibrantes e composições que dão vida às suas ideias",
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/2eqt6svh_003.JPG",
-    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Colorida."
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/2eqt6svh_003.JPG"
   },
   {
     id: 2,
-    name: "Realista",
-    description: "Retratos e imagens com detalhes impressionantes e realismo fotográfico",
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/80ctlnf5_005.JPG",
-    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Realista."
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/80ctlnf5_005.JPG"
   },
   {
     id: 3,
-    name: "Desenho",
-    description: "Personagens e ilustrações com estilo cartoon e cores vibrantes",
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/ma9jo4aa_DSC00350.JPG",
-    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem estilo Desenho."
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/ma9jo4aa_DSC00350.JPG"
   },
   {
     id: 4,
-    name: "Fine Line",
-    description: "Traços delicados e precisos para designs minimalistas e elegantes",
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/mu5d66ll_001.jpeg",
-    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Fine Line."
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/uvlhty2i_copy_C704DA98-E910-40B8-A8B7-B9F1B83C9927.jpeg"
   },
   {
     id: 5,
-    name: "Lettering",
-    description: "Frases e palavras com tipografia artística e personalizada",
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/52j5516r_IMG_7806.JPG",
-    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Lettering."
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/xur3c9mi_DSC01048.jpeg"
   },
   {
     id: 6,
-    name: "Mini Realismo",
-    description: "Pequenas obras de arte com detalhes realistas em escala reduzida",
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/9xi2qiai_IMG_5391.jpg",
-    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Mini Realismo."
-  },
-  {
-    id: 7,
-    name: "Pontilhismo",
-    description: "Arte criada com milhares de pontos formando padrões únicos",
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/obupr93z_IMG_0124.JPG",
-    whatsappMessage: "Olá! Gostaria de um orçamento para tatuagem Pontilhismo."
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/kesyz92l_DSC01200.jpeg"
   }
 ];
 
