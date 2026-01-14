@@ -192,14 +192,16 @@ const TattooCategories = () => {
                 />
               </div>
 
-              {/* Overlay on hover with button */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex items-center justify-center opacity-0 group-hover:opacity-100">
-                <Button
-                  onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent('Olá! Gostaria de um orçamento para tatuagem.')}`, '_blank')}
-                  className="bg-white text-black hover:bg-white/90 px-6 py-3 text-xs uppercase tracking-widest rounded-none transform scale-90 group-hover:scale-100 transition-transform duration-500"
-                >
-                  Ver Mais
-                </Button>
+              {/* Overlay on hover with button sliding up */}
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex flex-col justify-end p-6">
+                <div className="transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                  <Button
+                    onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent('Olá! Gostaria de um orçamento para tatuagem.')}`, '_blank')}
+                    className="bg-white text-black hover:bg-white/90 px-6 py-3 text-xs uppercase tracking-widest rounded-none"
+                  >
+                    Ver Mais
+                  </Button>
+                </div>
               </div>
             </div>
           ))}
