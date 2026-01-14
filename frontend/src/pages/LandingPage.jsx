@@ -282,6 +282,113 @@ const TattooCategories = () => {
   );
 };
 
+// Styles Carousel Component
+const StylesCarousel = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const nextSlide = useCallback(() => {
+    if (tattooStyles.length > 0) {
+      setCurrentIndex((prev) => (prev + 1) % tattooStyles.length);
+    }
+  }, []);
+
+  const prevSlide = () => {
+    if (tattooStyles.length > 0) {
+      setCurrentIndex((prev) => (prev - 1 + tattooStyles.length) % tattooStyles.length);
+    }
+  };
+
+  useEffect(() => {
+    if (tattooStyles.length > 0) {
+      const timer = setInterval(nextSlide, 4000);
+      return () => clearInterval(timer);
+    }
+  }, [nextSlide]);
+
+  if (tattooStyles.length === 0) return null;
+
+  return (
+    <section className="py-16 md:py-24 bg-gray-950">
+      <div className="container-custom">
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">Outros Estilos</h2>
+          <p className="text-white/60">Conheça mais trabalhos do nosso estúdio</p>
+        </div>
+
+        {/* Carousel */}
+        <div className="relative max-w-4xl mx-auto">
+          {/* Main Image */}
+          <div className="relative h-[500px] md:h-[600px] overflow-hidden">
+            {tattooStyles.map((style, index) => (
+              <div
+                key={style.id}
+                className={`absolute inset-0 transition-all duration-700 ${
+                  index === currentIndex 
+                    ? 'opacity-100 scale-100' 
+                    : 'opacity-0 scale-105'
+                }`}
+              >
+                <img
+                  src={style.image}
+                  alt={style.name}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+                
+                {/* Content */}
+                <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+                  <h3 className="font-serif text-2xl md:text-4xl text-white mb-4">
+                    {style.name}
+                  </h3>
+                  <Button
+                    onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(style.whatsappMessage)}`, '_blank')}
+                    className="bg-white text-black hover:bg-white/90 px-6 py-3 text-sm uppercase tracking-widest rounded-none"
+                  >
+                    Quero esse estilo
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Navigation Arrows */}
+          <button
+            onClick={prevSlide}
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2 z-10"
+            aria-label="Estilo anterior"
+          >
+            <ChevronLeft size={40} />
+          </button>
+          <button
+            onClick={nextSlide}
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2 z-10"
+            aria-label="Próximo estilo"
+          >
+            <ChevronRight size={40} />
+          </button>
+
+          {/* Dots Indicator */}
+          <div className="flex justify-center gap-2 mt-6">
+            {tattooStyles.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentIndex(index)}
+                className={`h-2 rounded-full transition-all duration-500 ${
+                  index === currentIndex 
+                    ? 'bg-white w-8' 
+                    : 'bg-white/30 w-2 hover:bg-white/50'
+                }`}
+                aria-label={`Ir para estilo ${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 // About Section Component
 const AboutSection = () => {
   return (
