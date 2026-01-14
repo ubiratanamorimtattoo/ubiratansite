@@ -173,6 +173,24 @@ const HeroCarousel = () => {
 
 // Tattoo Gallery Grid Component
 const TattooCategories = () => {
+  const [selectedTattoo, setSelectedTattoo] = useState(null);
+
+  const openModal = (item) => {
+    if (item.instagramUrl) {
+      setSelectedTattoo(item);
+    }
+  };
+
+  const closeModal = () => {
+    setSelectedTattoo(null);
+  };
+
+  // Extrair o ID do post do Instagram para embed
+  const getInstagramEmbedUrl = (url) => {
+    if (!url) return '';
+    return `${url}embed`;
+  };
+
   return (
     <section id="estilos" className="py-24 md:py-32 bg-black">
       <div className="container-custom">
@@ -196,7 +214,7 @@ const TattooCategories = () => {
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex flex-col justify-end p-6">
                 <div className="transform translate-y-full group-hover:translate-y-0 transition-transform duration-500">
                   <Button
-                    onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent('Olá! Gostaria de um orçamento para tatuagem.')}`, '_blank')}
+                    onClick={() => openModal(item)}
                     className="bg-white text-black hover:bg-white/90 px-6 py-3 text-xs uppercase tracking-widest rounded-none"
                   >
                     Ver Mais
@@ -207,6 +225,56 @@ const TattooCategories = () => {
           ))}
         </div>
       </div>
+
+      {/* Modal */}
+      {selectedTattoo && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90" onClick={closeModal}>
+          <div 
+            className="relative bg-gray-900 w-full max-w-5xl max-h-[90vh] overflow-hidden flex flex-col md:flex-row"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <button
+              onClick={closeModal}
+              className="absolute top-4 right-4 z-10 text-white/60 hover:text-white transition-colors"
+              aria-label="Fechar"
+            >
+              <X size={32} />
+            </button>
+
+            {/* Instagram Video Embed */}
+            <div className="w-full md:w-1/2 bg-black flex items-center justify-center min-h-[400px] md:min-h-[600px]">
+              <iframe
+                src={getInstagramEmbedUrl(selectedTattoo.instagramUrl)}
+                width="100%"
+                height="100%"
+                frameBorder="0"
+                scrolling="no"
+                allowTransparency="true"
+                allowFullScreen="true"
+                className="w-full h-full min-h-[400px] md:min-h-[600px]"
+                title="Instagram Video"
+              />
+            </div>
+
+            {/* Content Side */}
+            <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+              <h2 className="font-serif text-3xl md:text-4xl text-white mb-6">
+                {selectedTattoo.title}
+              </h2>
+              <p className="text-white/70 leading-relaxed mb-8">
+                {selectedTattoo.description}
+              </p>
+              <Button
+                onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent('Olá! Gostaria de um orçamento para tatuagem.')}`, '_blank')}
+                className="bg-white text-black hover:bg-white/90 px-8 py-4 text-sm uppercase tracking-widest rounded-none w-fit"
+              >
+                Solicitar Orçamento
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
