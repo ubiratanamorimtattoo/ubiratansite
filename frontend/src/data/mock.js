@@ -56,9 +56,9 @@ export const tattooCategories = [
   {
     id: 5,
     image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/xur3c9mi_DSC01048.jpeg",
-    title: "",
-    instagramUrl: "",
-    description: ""
+    title: "Leões – Força, União e Liderança",
+    instagramUrl: "https://www.instagram.com/reel/DSBBawQkqFF/",
+    description: "A tatuagem de vários leões representa a união da força com a proteção. Cada leão simboliza coragem, poder e liderança, mas juntos eles carregam um significado ainda mais profundo: família, irmandade, lealdade e proteção mútua. É a imagem do instinto de cuidar, defender e permanecer firme diante de qualquer desafio.\n\nEssa tattoo expressa domínio emocional, respeito e equilíbrio entre força e sabedoria. Os leões juntos representam quem lidera sem oprimir, protege sem hesitar e enfrenta a vida com honra e determinação."
   },
   {
     id: 6,
