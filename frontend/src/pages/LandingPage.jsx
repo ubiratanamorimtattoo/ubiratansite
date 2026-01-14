@@ -410,7 +410,7 @@ const TattooSchool = () => {
         {/* Banner Section */}
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-20">
           {/* Left - Text Content */}
-          <div className="order-2 lg:order-1">
+          <div>
             <span className="text-white/50 uppercase tracking-widest text-sm mb-4 block">
               Aprenda com os melhores
             </span>
@@ -432,7 +432,7 @@ const TattooSchool = () => {
           </div>
 
           {/* Right - Video */}
-          <div className="order-1 lg:order-2">
+          <div>
             <div className="relative aspect-[9/16] max-h-[500px] mx-auto overflow-hidden">
               <video
                 src={schoolData.video}
