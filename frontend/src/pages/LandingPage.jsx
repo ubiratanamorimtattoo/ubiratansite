@@ -659,6 +659,7 @@ const LandingPage = () => {
       <main>
         <HeroCarousel />
         <TattooCategories />
+        <StylesCarousel />
         <AboutSection />
         <LocationSection />
         <Tour360Section />
