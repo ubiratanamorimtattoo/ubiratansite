@@ -4,21 +4,21 @@ export const heroSlides = [
   {
     id: 1,
     type: "video",
-    video: "/video-banner.webm",
+    video: "/video-banner-hd.mp4",
     title: "Arte, Expressão e Técnica",
     subtitle: "Transformando ideias em arte permanente"
   },
   {
     id: 2,
     type: "video",
-    video: "/video-banner2.webm",
+    video: "/video-banner2-hd.mp4",
     title: "Cada Traço Conta uma História",
     subtitle: "Precisão e dedicação em cada trabalho"
   },
   {
     id: 3,
     type: "video",
-    video: "/video-banner3.webm",
+    video: "/video-banner3-hd.mp4",
     title: "Sua Pele, Nossa Tela",
     subtitle: "Arte que dura para sempre"
   }
