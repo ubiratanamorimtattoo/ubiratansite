@@ -21,6 +21,7 @@ Build a single-page portfolio website for "Ubiratan Studio" (tattoo studio). The
 8. **Contact Information** - Phone, WhatsApp, Email, Instagram, Facebook links
 9. **Mobile Responsive** - All sections optimized for mobile devices
 10. **High-Quality Video Banners** - All hero videos converted to 1080p HD MP4 format
+11. **Floating WhatsApp Button** - Fixed "Agendar Consulta" button in bottom-right corner
 
 ### 📋 IN PROGRESS / BLOCKED
 1. **Complete Gallery** - 6 more images needed (user to provide)
