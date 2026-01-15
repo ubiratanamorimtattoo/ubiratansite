@@ -92,18 +92,18 @@ const HeroSection = () => {
         <img
           src={heroData.image}
           alt={heroData.title}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover brightness-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
       </div>
 
-      {/* Content - Posicionado mais para baixo */}
-      <div className="absolute bottom-24 md:bottom-32 left-0 right-0 px-8 md:px-16">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight">
+      {/* Content - Bem no fundo */}
+      <div className="absolute bottom-8 md:bottom-12 left-0 right-0 px-8 md:px-16">
+        <div className="text-center max-w-3xl mx-auto">
+          <h1 className="font-serif text-2xl md:text-4xl lg:text-5xl text-white font-bold mb-3 leading-tight drop-shadow-lg">
             {heroData.title}
           </h1>
-          <p className="text-white/90 text-base md:text-xl lg:text-2xl max-w-3xl mx-auto italic font-light leading-relaxed">
+          <p className="text-white text-sm md:text-base max-w-2xl mx-auto italic font-light leading-relaxed drop-shadow-md">
             "{heroData.subtitle}"
           </p>
         </div>
