@@ -97,9 +97,9 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20" />
       </div>
 
-      {/* Content - Centralizado */}
-      <div className="absolute inset-0 flex items-center justify-center px-8 md:px-16">
-        <div className="text-center max-w-4xl">
+      {/* Content - Posicionado mais para baixo */}
+      <div className="absolute bottom-24 md:bottom-32 left-0 right-0 px-8 md:px-16">
+        <div className="text-center max-w-4xl mx-auto">
           <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight">
             {heroData.title}
           </h1>
