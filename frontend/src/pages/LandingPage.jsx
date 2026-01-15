@@ -81,19 +81,41 @@ const Header = () => {
 // Hero Section Component
 const HeroSection = () => {
   return (
-    <section id="home" className="relative h-screen w-full overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0">
-        <img
-          src={heroData.image}
-          alt={heroData.title}
-          className="w-full h-full object-cover object-top brightness-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+    <section id="home" className="relative h-screen w-full overflow-hidden bg-black">
+      {/* Layout com duas colunas */}
+      <div className="absolute inset-0 flex">
+        {/* Lado Esquerdo - Foto do Ubiratan */}
+        <div className="relative w-full lg:w-1/2 h-full">
+          <img
+            src={heroData.image}
+            alt={heroData.title}
+            className="w-full h-full object-cover object-top brightness-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/50 lg:to-black" />
+        </div>
+
+        {/* Lado Direito - Grid de Tattoos */}
+        <div className="hidden lg:block absolute right-0 top-0 w-1/2 h-full">
+          <div className="grid grid-cols-3 grid-rows-2 gap-1 h-full p-2">
+            {heroData.tattooWorks.map((img, index) => (
+              <div key={index} className="relative overflow-hidden">
+                <img
+                  src={img}
+                  alt={`Trabalho ${index + 1}`}
+                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-black/20 hover:bg-transparent transition-colors duration-300" />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Content - Bem no fundo */}
-      <div className="absolute bottom-8 md:bottom-12 left-0 right-0 px-8 md:px-16">
+      {/* Gradiente inferior */}
+      <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-black to-transparent" />
+
+      {/* Content - Texto no fundo */}
+      <div className="absolute bottom-8 md:bottom-12 left-0 right-0 px-8 md:px-16 z-10">
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="font-serif text-2xl md:text-4xl lg:text-5xl text-white font-bold mb-3 leading-tight drop-shadow-lg">
             {heroData.title}
