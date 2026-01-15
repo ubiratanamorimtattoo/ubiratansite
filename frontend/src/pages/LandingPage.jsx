@@ -729,7 +729,7 @@ const LandingPage = () => {
     <div className="min-h-screen bg-black">
       <Header />
       <main>
-        <HeroCarousel />
+        <HeroSection />
         <TattooCategories />
         <StylesCarousel />
         <TattooSchool />
