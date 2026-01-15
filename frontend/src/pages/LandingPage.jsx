@@ -769,16 +769,18 @@ const Footer = () => {
 
 // Floating WhatsApp Button Component
 const FloatingWhatsApp = () => {
-  const message = encodeURIComponent("Olá! Gostaria de mais informações sobre o estúdio.");
+  const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta.");
   return (
     <a
       href={`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${message}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 p-4 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
-      aria-label="Contato via WhatsApp"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group"
+      aria-label="Agendar consulta via WhatsApp"
+      data-testid="floating-whatsapp-btn"
     >
-      <MessageCircle size={28} />
+      <MessageCircle size={24} className="group-hover:animate-pulse" />
+      <span className="font-medium text-sm hidden sm:inline">Agendar Consulta</span>
     </a>
   );
 };
