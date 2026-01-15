@@ -36,12 +36,7 @@ const Header = () => {
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-black/95 backdrop-blur-sm' : 'bg-transparent'}`}>
-      <div className="container-custom flex items-center justify-between py-4">
-        {/* Logo */}
-        <a href="#home" className="font-serif text-2xl md:text-3xl font-bold text-white tracking-wide">
-          Ubiratan Studio
-        </a>
-
+      <div className="container-custom flex items-center justify-center py-4">
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-8" translate="no">
           {navigationLinks.map((link) => (
