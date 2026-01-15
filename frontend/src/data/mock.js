@@ -1,28 +1,10 @@
 // Mock data for Ubiratan Amorim Tattoo Studio
 
-export const heroSlides = [
-  {
-    id: 1,
-    type: "video",
-    video: "/video-banner-hd.mp4",
-    title: "Arte, Expressão e Técnica",
-    subtitle: "Transformando ideias em arte permanente"
-  },
-  {
-    id: 2,
-    type: "video",
-    video: "/video-banner2-hd.mp4",
-    title: "Cada Traço Conta uma História",
-    subtitle: "Precisão e dedicação em cada trabalho"
-  },
-  {
-    id: 3,
-    type: "video",
-    video: "/video-banner3-hd.mp4",
-    title: "Sua Pele, Nossa Tela",
-    subtitle: "Arte que dura para sempre"
-  }
-];
+export const heroData = {
+  image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/6905rc25_ChatGPT%20Image%2015%20de%20jan.%20de%202026%2C%2017_59_18.png",
+  title: "Ubiratan Tattoo Studio",
+  subtitle: "A tatuagem não é apenas estética; é o estudo constante da forma, da técnica e o respeito pela história que o cliente carrega na pele."
+};
 
 export const tattooCategories = [
   {
