@@ -80,6 +80,15 @@ const Header = () => {
 
 // Hero Section Component
 const HeroSection = () => {
+  const [currentTattoo, setCurrentTattoo] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTattoo((prev) => (prev + 1) % heroData.tattooWorks.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section id="home" className="relative h-screen w-full overflow-hidden bg-black">
       {/* Layout com duas colunas */}
@@ -94,28 +103,40 @@ const HeroSection = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/50 lg:to-black" />
         </div>
 
-        {/* Lado Direito - Grid de Tattoos */}
+        {/* Lado Direito - Carrossel de Tattoos */}
         <div className="hidden lg:block absolute right-0 top-0 w-1/2 h-full">
-          <div className="grid grid-cols-3 grid-rows-2 gap-1 h-full p-2">
-            {heroData.tattooWorks.map((img, index) => (
-              <div key={index} className="relative overflow-hidden">
-                <img
-                  src={img}
-                  alt={`Trabalho ${index + 1}`}
-                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-black/20 hover:bg-transparent transition-colors duration-300" />
-              </div>
+          {heroData.tattooWorks.map((img, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ${index === currentTattoo ? 'opacity-100' : 'opacity-0'}`}
+            >
+              <img
+                src={img}
+                alt={`Trabalho ${index + 1}`}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-black/30" />
+            </div>
+          ))}
+          
+          {/* Indicadores */}
+          <div className="absolute bottom-32 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+            {heroData.tattooWorks.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentTattoo(index)}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${index === currentTattoo ? 'bg-white w-6' : 'bg-white/50'}`}
+              />
             ))}
           </div>
         </div>
       </div>
 
       {/* Gradiente inferior */}
-      <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-black to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-black to-transparent z-10" />
 
       {/* Content - Texto no fundo */}
-      <div className="absolute bottom-8 md:bottom-12 left-0 right-0 px-8 md:px-16 z-10">
+      <div className="absolute bottom-8 md:bottom-12 left-0 right-0 px-8 md:px-16 z-20">
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="font-serif text-2xl md:text-4xl lg:text-5xl text-white font-bold mb-3 leading-tight drop-shadow-lg">
             {heroData.title}
