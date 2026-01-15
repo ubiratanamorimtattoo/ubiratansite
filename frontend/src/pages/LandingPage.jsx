@@ -409,7 +409,7 @@ const TattooSchool = () => {
         {/* Banner Section */}
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-20">
           {/* Left - Text Content */}
-          <div>
+          <div className="text-center lg:text-left">
             <span className="text-white/50 uppercase tracking-widest text-sm mb-4 block">
               Aprenda com os melhores
             </span>
@@ -419,7 +419,7 @@ const TattooSchool = () => {
             <p className="text-2xl md:text-3xl text-white/80 font-light mb-6">
               {schoolData.subtitle}
             </p>
-            <p className="text-white/60 leading-relaxed mb-8 max-w-lg">
+            <p className="text-white/60 leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
               {schoolData.description}
             </p>
             <Button
