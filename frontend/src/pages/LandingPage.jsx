@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Menu, X, ChevronLeft, ChevronRight, MapPin, Phone, Mail, Instagram, Facebook, MessageCircle, Play, ExternalLink } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import {
-  heroSlides,
+  heroData,
   tattooCategories,
   tattooStyles,
   schoolData,
