@@ -700,7 +700,7 @@ const Footer = () => {
                 <Instagram size={20} />
               </a>
               <a
-                href="https://www.facebook.com/ubiratantattoostudio/"
+                href="https://www.facebook.com/UbiratanTattooStudio"
                 target="_blank"
                 rel="noopener"
                 className="p-3 bg-black text-white hover:bg-gray-800 transition-colors"

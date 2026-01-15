@@ -131,7 +131,7 @@ export const contactData = {
   whatsapp: "5511990047930",
   email: "recepcao.estudioubiratan@gmail.com",
   instagram: "ubiratantattoostudio",
-  facebook: "ubiratantattoostudio"
+  facebook: "UbiratanTattooStudio"
 };
 
 export const navigationLinks = [
