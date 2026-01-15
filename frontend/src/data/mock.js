@@ -1,7 +1,7 @@
 // Mock data for Ubiratan Amorim Tattoo Studio
 
 export const heroData = {
-  image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/6905rc25_ChatGPT%20Image%2015%20de%20jan.%20de%202026%2C%2017_59_18.png",
+  image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/8510b3kw_ChatGPT%20Image%2015%20de%20jan.%20de%202026%2C%2018_20_29.png",
   title: "Ubiratan Tattoo Studio",
   subtitle: "A tatuagem não é apenas estética; é o estudo constante da forma, da técnica e o respeito pela história que o cliente carrega na pele."
 };
