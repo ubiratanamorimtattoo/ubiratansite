@@ -83,92 +83,30 @@ const Header = () => {
   );
 };
 
-// Hero Carousel Component
-const HeroCarousel = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-  }, []);
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
-  };
-
-  useEffect(() => {
-    const timer = setInterval(nextSlide, 5000);
-    return () => clearInterval(timer);
-  }, [nextSlide]);
-
+// Hero Section Component
+const HeroSection = () => {
   return (
     <section id="home" className="relative h-screen w-full overflow-hidden">
-      {/* Slides */}
-      {heroSlides.map((slide, index) => (
-        <div
-          key={slide.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlide ? 'opacity-100' : 'opacity-0'}`}
-        >
-          {/* Background - Video or Image */}
-          <div className="absolute inset-0">
-            {slide.type === 'video' ? (
-              <video
-                src={slide.video}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <img
-                src={slide.image}
-                alt={slide.title}
-                className="w-full h-full object-cover"
-              />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-          </div>
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <img
+          src={heroData.image}
+          alt={heroData.title}
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20" />
+      </div>
 
-          {/* Content - Posicionado na parte inferior e centralizado */}
-          <div className="absolute bottom-32 md:bottom-40 left-0 right-0 px-8 md:px-16">
-            <div className="container-custom text-center">
-              <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl text-white mb-4 leading-tight">
-                {slide.title}
-              </h1>
-              <p className="text-white/80 text-base md:text-lg max-w-xl mx-auto">
-                {slide.subtitle}
-              </p>
-            </div>
-          </div>
+      {/* Content - Centralizado */}
+      <div className="absolute inset-0 flex items-center justify-center px-8 md:px-16">
+        <div className="text-center max-w-4xl">
+          <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight">
+            {heroData.title}
+          </h1>
+          <p className="text-white/90 text-base md:text-xl lg:text-2xl max-w-3xl mx-auto italic font-light leading-relaxed">
+            "{heroData.subtitle}"
+          </p>
         </div>
-      ))}
-
-      {/* Navigation Arrows */}
-      <button
-        onClick={prevSlide}
-        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2"
-        aria-label="Slide anterior"
-      >
-        <ChevronLeft size={40} />
-      </button>
-      <button
-        onClick={nextSlide}
-        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2"
-        aria-label="Próximo slide"
-      >
-        <ChevronRight size={40} />
-      </button>
-
-      {/* Dots Indicator */}
-      <div className="absolute bottom-16 md:bottom-20 left-1/2 -translate-x-1/2 flex gap-3">
-        {heroSlides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            className={`w-3 h-3 rounded-full transition-all duration-300 ${index === currentSlide ? 'bg-white w-8' : 'bg-white/40'}`}
-            aria-label={`Ir para slide ${index + 1}`}
-          />
-        ))}
       </div>
     </section>
   );
