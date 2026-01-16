@@ -166,10 +166,10 @@ const HeroSection = () => {
       {/* Content - Texto no fundo */}
       <div className="absolute bottom-8 md:bottom-12 left-0 right-0 px-6 md:px-16 z-20">
         <div className="text-center max-w-3xl mx-auto">
-          <h1 className="font-serif text-2xl md:text-4xl lg:text-5xl text-white font-bold mb-3 leading-tight drop-shadow-lg">
+          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-white font-bold mb-3 leading-tight drop-shadow-lg">
             {heroData.title}
           </h1>
-          <p className="text-white text-sm md:text-base max-w-2xl mx-auto italic font-light leading-relaxed drop-shadow-md">
+          <p className="text-white text-base md:text-base max-w-2xl mx-auto italic font-light leading-relaxed drop-shadow-md">
             "{heroData.subtitle}"
           </p>
         </div>
