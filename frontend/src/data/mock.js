@@ -6,10 +6,14 @@ export const heroData = {
   subtitle: "A tatuagem não é apenas estética; é o estudo constante da forma, da técnica e o respeito pela história que o cliente carrega na pele.",
   tattooWorks: [
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/nlrudh8r_003.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/nf595sco_copy_C704DA98-E910-40B8-A8B7-B9F1B83C9927%20%281%29.jpeg",
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/3fg9ntrl_ChatGPT%20Image%2015%20de%20jan.%20de%202026%2C%2021_14_36.png",
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/7lnwevi0_DSC00350.JPG",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/iafjm2tm_ChatGPT%20Image%2015%20de%20jan.%20de%202026%2C%2021_05_52.png"
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/iafjm2tm_ChatGPT%20Image%2015%20de%20jan.%20de%202026%2C%2021_05_52.png",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/9pblsgrh_Gemini_Generated_Image_cl4tqtcl4tqtcl4t.png",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/09dtlrs8_Gemini_Generated_Image_gi9q70gi9q70gi9q.png",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/a2cs64ac_Gemini_Generated_Image_2sb1zi2sb1zi2sb1.png",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/r17ihv8r_Gemini_Generated_Image_92odzx92odzx92od.png",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/i7o9w7bx_Gemini_Generated_Image_7ot9f07ot9f07ot9.png"
   ]
 };
 
