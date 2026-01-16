@@ -70,7 +70,7 @@ export const tattooStyles = [
 
 // Escola de Tattoo
 export const schoolData = {
-  title: "Ubiratan Tattoo School",
+  title: "Ubiratan School",
   subtitle: "Transforme sua paixão em profissão",
   description: "Aprenda a arte da tatuagem com quem entende. Mais de 30 prêmios em convenções, técnicas exclusivas e acompanhamento personalizado para você se tornar um artista completo.",
   image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/5aya9yli_image.png",
