@@ -387,17 +387,8 @@ const TattooSchool = () => {
   }, [nextWork]);
 
   return (
-    <section id="escola" className="py-24 md:py-32 bg-black overflow-hidden relative">
-      {/* Background Image - Very faded */}
-      <div className="absolute inset-0">
-        <img
-          src={schoolData.image}
-          alt="Escola de Tatuagem"
-          className="w-full h-full object-cover opacity-10"
-        />
-      </div>
-
-      <div className="container-custom relative z-10">
+    <section id="escola" className="py-24 md:py-32 bg-black">
+      <div className="container-custom">
         {/* Main Layout */}
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Left - Carousel rotating like banner */}
