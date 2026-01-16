@@ -193,12 +193,9 @@ const TattooCategories = () => {
               </div>
 
               {/* Overlay with button - only visible on hover */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100">
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100">
                 {item.instagramUrl && (
                   <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    <div className="bg-white/10 backdrop-blur-sm rounded-full p-4 mb-4">
-                      <Play size={32} className="text-white" fill="white" />
-                    </div>
                     <Button
                       onClick={(e) => {
                         e.stopPropagation();
