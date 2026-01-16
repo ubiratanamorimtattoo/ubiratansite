@@ -579,13 +579,15 @@ const LocationSection = () => {
               </div>
             </div>
 
-            <Button
-              onClick={() => window.open(`https://www.google.com/maps/search/${encodeURIComponent(locationData.fullAddress)}`, '_blank')}
-              className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none mt-4"
-            >
-              <ExternalLink size={18} className="mr-2" />
-              Abrir no Google Maps
-            </Button>
+            <div className="flex justify-center lg:justify-start">
+              <Button
+                onClick={() => window.open(`https://www.google.com/maps/search/${encodeURIComponent(locationData.fullAddress)}`, '_blank')}
+                className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none mt-4"
+              >
+                <ExternalLink size={18} className="mr-2" />
+                Abrir no Google Maps
+              </Button>
+            </div>
           </div>
 
           {/* Map */}
