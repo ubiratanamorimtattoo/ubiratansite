@@ -73,7 +73,7 @@ export const schoolData = {
   title: "Ubiratan Tattoo School",
   subtitle: "Transforme sua paixão em profissão",
   description: "Aprenda a arte da tatuagem com quem entende. Mais de 30 prêmios em convenções, técnicas exclusivas e acompanhamento personalizado para você se tornar um artista completo.",
-  video: "/school-video.webm",
+  image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/5aya9yli_image.png",
   whatsappMessage: "Olá! Gostaria de saber mais sobre o curso da Ubiratan Tattoo School."
 };
 
