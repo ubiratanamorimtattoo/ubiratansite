@@ -106,17 +106,6 @@ const HeroSection = () => {
             <div className="absolute inset-0 bg-black/40" />
           </div>
         ))}
-        
-        {/* Indicadores Mobile */}
-        <div className="absolute bottom-28 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-          {heroData.tattooWorks.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentTattoo(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${index === currentTattoo ? 'bg-white w-6' : 'bg-white/50'}`}
-            />
-          ))}
-        </div>
       </div>
 
       {/* Desktop Layout - Two columns */}
@@ -146,17 +135,6 @@ const HeroSection = () => {
               <div className="absolute inset-0 bg-black/30" />
             </div>
           ))}
-          
-          {/* Indicadores Desktop */}
-          <div className="absolute bottom-32 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-            {heroData.tattooWorks.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentTattoo(index)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${index === currentTattoo ? 'bg-white w-6' : 'bg-white/50'}`}
-              />
-            ))}
-          </div>
         </div>
       </div>
 
