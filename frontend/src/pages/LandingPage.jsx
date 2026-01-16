@@ -390,41 +390,43 @@ const TattooSchool = () => {
     <section id="escola" className="py-24 md:py-32 bg-black">
       <div className="container-custom">
         {/* Banner Section */}
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-20">
-          {/* Left - Text Content */}
-          <div className="text-center lg:text-left">
-            <span className="text-white/50 uppercase tracking-widest text-sm mb-4 block">
-              Aprenda com os melhores
-            </span>
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
-              {schoolData.title}
-            </h2>
-            <p className="text-2xl md:text-3xl text-white/80 font-light mb-6">
-              {schoolData.subtitle}
-            </p>
-            <p className="text-white/60 leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
-              {schoolData.description}
-            </p>
-            <Button
-              onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(schoolData.whatsappMessage)}`, '_blank')}
-              className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
-            >
-              Quero Saber Mais
-            </Button>
+        <div className="relative">
+          {/* Background Image - Right side with gradient blend */}
+          <div className="absolute inset-0 lg:left-1/3">
+            <img
+              src={schoolData.image}
+              alt="Escola de Tatuagem"
+              className="w-full h-full object-cover transform scale-x-[-1]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
           </div>
 
-          {/* Right - Video */}
-          <div>
-            <div className="relative aspect-[9/16] max-h-[500px] mx-auto overflow-hidden">
-              <video
-                src={schoolData.video}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover"
-              />
+          {/* Content */}
+          <div className="relative grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[500px]">
+            {/* Left - Text Content */}
+            <div className="text-center lg:text-left py-12 lg:py-20">
+              <span className="text-white/50 uppercase tracking-widest text-sm mb-4 block">
+                Aprenda com os melhores
+              </span>
+              <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+                {schoolData.title}
+              </h2>
+              <p className="text-2xl md:text-3xl text-white/80 font-light mb-6">
+                {schoolData.subtitle}
+              </p>
+              <p className="text-white/60 leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
+                {schoolData.description}
+              </p>
+              <Button
+                onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(schoolData.whatsappMessage)}`, '_blank')}
+                className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
+              >
+                Quero Saber Mais
+              </Button>
             </div>
+
+            {/* Right - Empty space for image */}
+            <div className="hidden lg:block" />
           </div>
         </div>
 
