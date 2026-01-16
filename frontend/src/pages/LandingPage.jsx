@@ -188,7 +188,7 @@ const TattooCategories = () => {
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="font-serif text-3xl md:text-5xl text-white">VER GALERIA</h2>
+          <h2 className="font-serif text-3xl md:text-5xl text-white">Nossos Trabalhos</h2>
         </div>
 
         {/* Main Gallery Grid - First 6 */}
