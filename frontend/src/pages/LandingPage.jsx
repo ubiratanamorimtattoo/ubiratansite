@@ -392,14 +392,17 @@ const TattooSchool = () => {
         {/* Banner Section */}
         <div className="relative min-h-[500px] lg:min-h-[600px]">
           {/* Background Image - Right side with gradient blend */}
-          <div className="absolute inset-y-0 -right-20 w-full lg:w-3/4 hidden lg:block">
-            <img
-              src={schoolData.image}
-              alt="Escola de Tatuagem"
-              className="w-full h-full object-cover object-right transform scale-x-[-1]"
-            />
-            {/* Gradient to blend with black */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 via-30% to-transparent" />
+          <div className="absolute inset-0 hidden lg:block">
+            <div className="absolute inset-y-0 right-0 w-3/4">
+              <img
+                src={schoolData.image}
+                alt="Escola de Tatuagem"
+                className="w-full h-full object-cover object-center transform scale-x-[-1]"
+              />
+            </div>
+            {/* Gradient overlays to blend with black */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black from-25% via-black/80 via-40% to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/80" />
           </div>
 
           {/* Content */}
