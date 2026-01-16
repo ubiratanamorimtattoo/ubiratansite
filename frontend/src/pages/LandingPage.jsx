@@ -546,8 +546,8 @@ const LocationSection = () => {
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Address Info */}
-          <div className="space-y-8">
-            <div className="flex items-start gap-4">
+          <div className="space-y-8 text-center lg:text-left">
+            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
               <div className="p-3 bg-white">
                 <MapPin className="text-black" size={24} />
               </div>
@@ -559,7 +559,7 @@ const LocationSection = () => {
               </div>
             </div>
 
-            <div className="flex items-start gap-4">
+            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
               <div className="p-3 bg-white">
                 <Phone className="text-black" size={24} />
               </div>
@@ -569,7 +569,7 @@ const LocationSection = () => {
               </div>
             </div>
 
-            <div className="flex items-start gap-4">
+            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
               <div className="p-3 bg-white">
                 <Mail className="text-black" size={24} />
               </div>
