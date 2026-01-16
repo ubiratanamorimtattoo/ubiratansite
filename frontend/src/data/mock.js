@@ -6,7 +6,6 @@ export const heroData = {
   subtitle: "A tatuagem não é apenas estética; é o estudo constante da forma, da técnica e o respeito pela história que o cliente carrega na pele.",
   tattooWorks: [
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/nlrudh8r_003.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/gl5zodfk_DSC00258.jpeg",
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/nf595sco_copy_C704DA98-E910-40B8-A8B7-B9F1B83C9927%20%281%29.jpeg",
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/1gntjkve_DSC01038.jpeg",
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/7lnwevi0_DSC00350.JPG",
