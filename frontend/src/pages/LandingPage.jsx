@@ -292,7 +292,7 @@ const StylesCarousel = () => {
   if (tattooStyles.length === 0) return null;
 
   return (
-    <section className="py-16 md:py-24 bg-gray-950">
+    <section className="py-16 md:py-24 bg-black">
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-12">
@@ -506,7 +506,7 @@ const AboutSection = () => {
 // Location Section Component
 const LocationSection = () => {
   return (
-    <section id="localizacao" className="py-24 md:py-32 bg-white">
+    <section id="localizacao" className="py-24 md:py-32 bg-black">
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -612,7 +612,7 @@ const Tour360Section = () => {
 // Footer Component
 const Footer = () => {
   return (
-    <footer id="contato" className="py-16 md:py-20 bg-white border-t border-gray-200">
+    <footer id="contato" className="py-16 md:py-20 bg-black border-t border-gray-800">
       <div className="container-custom">
         <div className="grid md:grid-cols-3 gap-12 md:gap-8">
           {/* Logo & Description */}
