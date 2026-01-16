@@ -227,6 +227,57 @@ const TattooCategories = () => {
             </div>
           ))}
         </div>
+
+        {/* Ver Mais Button */}
+        {moreTattoos.length > 0 && !showMore && (
+          <div className="text-center mt-12">
+            <Button
+              onClick={() => setShowMore(true)}
+              className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
+            >
+              Ver Mais
+            </Button>
+          </div>
+        )}
+
+        {/* Additional Tattoos Grid */}
+        {showMore && moreTattoos.length > 0 && (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mt-6">
+            {moreTattoos.map((item) => (
+              <div
+                key={item.id}
+                className="group relative overflow-hidden cursor-pointer bg-gray-900"
+                onClick={() => openModal(item)}
+              >
+                {/* Image */}
+                <div className="aspect-[3/4] overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={`Tatuagem ${item.id}`}
+                    className="w-full h-full object-cover scale-[1.6] group-hover:scale-[1.7] transition-transform duration-700"
+                  />
+                </div>
+
+                {/* Overlay with button - only visible on hover */}
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100">
+                  {item.instagramUrl && (
+                    <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                      <Button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openModal(item);
+                        }}
+                        className="bg-white text-black hover:bg-white/90 px-6 py-3 text-xs uppercase tracking-widest rounded-none"
+                      >
+                        Ver Mais
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Modal */}
