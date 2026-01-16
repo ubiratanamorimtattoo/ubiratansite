@@ -91,20 +91,48 @@ const HeroSection = () => {
 
   return (
     <section id="home" className="relative h-screen w-full overflow-hidden bg-black">
-      {/* Layout com duas colunas */}
-      <div className="absolute inset-0 flex">
+      {/* Mobile Layout - Tattoos carousel only */}
+      <div className="lg:hidden absolute inset-0">
+        {heroData.tattooWorks.map((img, index) => (
+          <div
+            key={index}
+            className={`absolute inset-0 transition-opacity duration-1000 ${index === currentTattoo ? 'opacity-100' : 'opacity-0'}`}
+          >
+            <img
+              src={img}
+              alt={`Trabalho ${index + 1}`}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-black/40" />
+          </div>
+        ))}
+        
+        {/* Indicadores Mobile */}
+        <div className="absolute bottom-28 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+          {heroData.tattooWorks.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentTattoo(index)}
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${index === currentTattoo ? 'bg-white w-6' : 'bg-white/50'}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop Layout - Two columns */}
+      <div className="hidden lg:flex absolute inset-0">
         {/* Lado Esquerdo - Foto do Ubiratan */}
-        <div className="relative w-full lg:w-1/2 h-full">
+        <div className="relative w-1/2 h-full">
           <img
             src={heroData.image}
             alt={heroData.title}
             className="w-full h-full object-cover object-top brightness-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/50 lg:to-black" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black" />
         </div>
 
         {/* Lado Direito - Carrossel de Tattoos */}
-        <div className="hidden lg:block absolute right-0 top-0 w-1/2 h-full">
+        <div className="absolute right-0 top-0 w-1/2 h-full">
           {heroData.tattooWorks.map((img, index) => (
             <div
               key={index}
@@ -119,7 +147,7 @@ const HeroSection = () => {
             </div>
           ))}
           
-          {/* Indicadores */}
+          {/* Indicadores Desktop */}
           <div className="absolute bottom-32 left-1/2 -translate-x-1/2 flex gap-2 z-10">
             {heroData.tattooWorks.map((_, index) => (
               <button
@@ -136,7 +164,7 @@ const HeroSection = () => {
       <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-black to-transparent z-10" />
 
       {/* Content - Texto no fundo */}
-      <div className="absolute bottom-8 md:bottom-12 left-0 right-0 px-8 md:px-16 z-20">
+      <div className="absolute bottom-8 md:bottom-12 left-0 right-0 px-6 md:px-16 z-20">
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="font-serif text-2xl md:text-4xl lg:text-5xl text-white font-bold mb-3 leading-tight drop-shadow-lg">
             {heroData.title}
