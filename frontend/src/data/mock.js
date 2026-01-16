@@ -7,7 +7,7 @@ export const heroData = {
   tattooWorks: [
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/nlrudh8r_003.jpeg",
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/nf595sco_copy_C704DA98-E910-40B8-A8B7-B9F1B83C9927%20%281%29.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/1gntjkve_DSC01038.jpeg",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/3fg9ntrl_ChatGPT%20Image%2015%20de%20jan.%20de%202026%2C%2021_14_36.png",
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/7lnwevi0_DSC00350.JPG",
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/iafjm2tm_ChatGPT%20Image%2015%20de%20jan.%20de%202026%2C%2021_05_52.png"
   ]
