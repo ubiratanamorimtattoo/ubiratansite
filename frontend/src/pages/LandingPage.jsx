@@ -414,14 +414,14 @@ const TattooSchool = () => {
           </div>
 
           {/* Right - Image with fade effect */}
-          <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-1/2">
+          <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-2/3">
             <img
               src={schoolData.image}
               alt="Escola de Tatuagem"
               className="w-full h-full object-cover transform scale-x-[-1]"
               style={{
-                maskImage: 'linear-gradient(to right, transparent 0%, black 30%)',
-                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 30%)'
+                maskImage: 'linear-gradient(to right, transparent 0%, black 20%, black 100%)',
+                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 20%, black 100%)'
               }}
             />
           </div>
