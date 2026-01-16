@@ -390,44 +390,40 @@ const TattooSchool = () => {
     <section id="escola" className="py-24 md:py-32 bg-black overflow-hidden">
       <div className="container-custom">
         {/* Banner Section */}
-        <div className="relative min-h-[500px] lg:min-h-[600px]">
-          {/* Background Image - Right side with gradient blend */}
-          <div className="absolute inset-0 hidden lg:block">
-            <div className="absolute inset-y-0 right-0 w-3/4">
-              <img
-                src={schoolData.image}
-                alt="Escola de Tatuagem"
-                className="w-full h-full object-cover object-center transform scale-x-[-1]"
-              />
-            </div>
-            {/* Gradient overlays to blend with black */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black from-25% via-black/80 via-40% to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/80" />
+        <div className="relative min-h-[500px] lg:min-h-[600px] flex items-center">
+          {/* Left - Text Content */}
+          <div className="text-center lg:text-left py-12 lg:py-20 lg:w-1/2 z-10 relative">
+            <span className="text-white/50 uppercase tracking-widest text-sm mb-4 block">
+              Aprenda com os melhores
+            </span>
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+              {schoolData.title}
+            </h2>
+            <p className="text-2xl md:text-3xl text-white/80 font-light mb-6">
+              {schoolData.subtitle}
+            </p>
+            <p className="text-white/60 leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
+              {schoolData.description}
+            </p>
+            <Button
+              onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(schoolData.whatsappMessage)}`, '_blank')}
+              className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
+            >
+              Quero Saber Mais
+            </Button>
           </div>
 
-          {/* Content */}
-          <div className="relative flex items-center min-h-[500px] lg:min-h-[600px]">
-            {/* Left - Text Content */}
-            <div className="text-center lg:text-left py-12 lg:py-20 lg:w-1/2 z-10">
-              <span className="text-white/50 uppercase tracking-widest text-sm mb-4 block">
-                Aprenda com os melhores
-              </span>
-              <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
-                {schoolData.title}
-              </h2>
-              <p className="text-2xl md:text-3xl text-white/80 font-light mb-6">
-                {schoolData.subtitle}
-              </p>
-              <p className="text-white/60 leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
-                {schoolData.description}
-              </p>
-              <Button
-                onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(schoolData.whatsappMessage)}`, '_blank')}
-                className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
-              >
-                Quero Saber Mais
-              </Button>
-            </div>
+          {/* Right - Image with fade effect */}
+          <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-1/2">
+            <img
+              src={schoolData.image}
+              alt="Escola de Tatuagem"
+              className="w-full h-full object-cover transform scale-x-[-1]"
+              style={{
+                maskImage: 'linear-gradient(to right, transparent 0%, black 30%)',
+                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 30%)'
+              }}
+            />
           </div>
         </div>
 
