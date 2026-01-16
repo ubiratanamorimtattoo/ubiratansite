@@ -387,108 +387,75 @@ const TattooSchool = () => {
   }, [nextWork]);
 
   return (
-    <section id="escola" className="py-24 md:py-32 bg-black overflow-hidden">
-      <div className="container-custom">
-        {/* Banner Section - Similar to Hero */}
-        <div className="relative min-h-[700px] lg:min-h-[800px] flex items-center">
-          {/* Left - Image with fade effect */}
-          <div className="hidden lg:block absolute left-0 top-0 bottom-0 w-[55%]">
-            <img
-              src={schoolData.image}
-              alt="Escola de Tatuagem"
-              className="w-full h-full object-cover"
-              style={{
-                maskImage: 'linear-gradient(to right, black 0%, black 60%, transparent 100%)',
-                WebkitMaskImage: 'linear-gradient(to right, black 0%, black 60%, transparent 100%)'
-              }}
-            />
+    <section id="escola" className="py-24 md:py-32 bg-black overflow-hidden relative">
+      {/* Background Image - Very faded */}
+      <div className="absolute inset-0">
+        <img
+          src={schoolData.image}
+          alt="Escola de Tatuagem"
+          className="w-full h-full object-cover opacity-10"
+        />
+      </div>
+
+      <div className="container-custom relative z-10">
+        {/* Main Layout */}
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+          {/* Left - Carousel rotating like banner */}
+          <div className="w-full lg:w-1/2">
+            <div className="relative h-[400px] md:h-[500px] lg:h-[600px]">
+              {studentWorks.map((work, index) => (
+                <div
+                  key={work.id}
+                  className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 ${
+                    index === currentWork ? 'opacity-100' : 'opacity-0'
+                  }`}
+                >
+                  <img
+                    src={work.image}
+                    alt={`Trabalho do aluno ${index + 1}`}
+                    className="max-w-full max-h-full object-contain rounded-lg"
+                  />
+                </div>
+              ))}
+              
+              {/* Dots Indicator */}
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                {studentWorks.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentWork(index)}
+                    className={`w-2 h-2 rounded-full transition-all duration-300 ${index === currentWork ? 'bg-white w-6' : 'bg-white/50'}`}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Right - Content */}
-          <div className="lg:ml-auto lg:w-1/2 z-10 relative">
-            <div className="text-center lg:text-left py-12 lg:py-8 lg:pl-12">
-              <span className="text-white/50 uppercase tracking-widest text-sm mb-4 block">
-                Aprenda com os melhores
-              </span>
-              <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-4 leading-tight">
-                {schoolData.title}
-              </h2>
-              <p className="text-xl md:text-2xl text-white/80 font-light mb-4">
-                {schoolData.subtitle}
-              </p>
-              <p className="text-white/60 leading-relaxed mb-6 text-sm">
-                {schoolData.description}
-              </p>
+          {/* Right - Text Content */}
+          <div className="w-full lg:w-1/2 text-center lg:text-left">
+            <span className="text-white/50 uppercase tracking-widest text-sm mb-4 block">
+              Aprenda com os melhores
+            </span>
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+              {schoolData.title}
+            </h2>
+            <p className="text-2xl md:text-3xl text-white/80 font-light mb-6">
+              {schoolData.subtitle}
+            </p>
+            <p className="text-white/60 leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
+              {schoolData.description}
+            </p>
+            
+            <h3 className="font-serif text-xl text-white/80 mb-6">
+              Resultados dos Nossos Alunos
+            </h3>
 
-              {/* Student Works Carousel - Compact */}
-              <div className="mb-6">
-                <h3 className="font-serif text-lg md:text-xl text-white mb-4">
-                  Resultados dos Nossos Alunos
-                </h3>
-                
-                <div className="relative">
-                  {/* Carousel */}
-                  <div className="relative h-[200px] md:h-[250px] overflow-hidden rounded-lg">
-                    {studentWorks.map((work, index) => (
-                      <div
-                        key={work.id}
-                        className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ${
-                          index === currentWork 
-                            ? 'opacity-100 scale-100' 
-                            : 'opacity-0 scale-95'
-                        }`}
-                      >
-                        <img
-                          src={work.image}
-                          alt={`Trabalho do aluno ${index + 1}`}
-                          className="max-w-full max-h-full object-contain"
-                        />
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Navigation Arrows */}
-                  <button
-                    onClick={() => setCurrentWork((prev) => (prev - 1 + studentWorks.length) % studentWorks.length)}
-                    className="absolute left-0 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-1"
-                    aria-label="Trabalho anterior"
-                  >
-                    <ChevronLeft size={30} />
-                  </button>
-                  <button
-                    onClick={() => setCurrentWork((prev) => (prev + 1) % studentWorks.length)}
-                    className="absolute right-0 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-1"
-                    aria-label="Próximo trabalho"
-                  >
-                    <ChevronRight size={30} />
-                  </button>
-
-                  {/* Dots */}
-                  <div className="flex justify-center gap-2 mt-4">
-                    {studentWorks.map((_, index) => (
-                      <button
-                        key={index}
-                        onClick={() => setCurrentWork(index)}
-                        className={`h-2 rounded-full transition-all duration-500 ${
-                          index === currentWork 
-                            ? 'bg-white w-6' 
-                            : 'bg-white/30 w-2 hover:bg-white/50'
-                        }`}
-                        aria-label={`Ver trabalho ${index + 1}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* CTA Button */}
-              <Button
-                onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(schoolData.whatsappMessage)}`, '_blank')}
-                className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
-              >
-                Comece Sua Jornada
-              </Button>
-            </div>
+            <Button
+              onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(schoolData.whatsappMessage)}`, '_blank')}
+              className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
+            >
+              Comece Sua Jornada
+            </Button>
           </div>
         </div>
       </div>
