@@ -153,7 +153,6 @@ const HeroSection = () => {
 // Tattoo Gallery Grid Component
 const TattooCategories = () => {
   const [selectedTattoo, setSelectedTattoo] = useState(null);
-  const [hoveredTattoo, setHoveredTattoo] = useState(null);
 
   const openModal = (item) => {
     if (item.instagramUrl) {
@@ -182,48 +181,35 @@ const TattooCategories = () => {
             <div
               key={item.id}
               className="group relative overflow-hidden cursor-pointer bg-gray-900"
-              onMouseEnter={() => setHoveredTattoo(item.id)}
-              onMouseLeave={() => setHoveredTattoo(null)}
               onClick={() => openModal(item)}
             >
               {/* Image */}
-              <div className="aspect-[3/4] overflow-hidden relative">
+              <div className="aspect-[3/4] overflow-hidden">
                 <img
                   src={item.image}
                   alt={`Tatuagem ${item.id}`}
-                  className={`w-full h-full object-cover scale-[1.6] transition-all duration-700 ${hoveredTattoo === item.id ? 'scale-[1.7] opacity-0' : 'opacity-100'}`}
+                  className="w-full h-full object-cover scale-[1.6] group-hover:scale-[1.7] transition-transform duration-700"
                 />
-                
-                {/* Instagram Preview on Hover */}
-                {item.instagramUrl && (
-                  <div className={`absolute inset-0 transition-opacity duration-500 ${hoveredTattoo === item.id ? 'opacity-100' : 'opacity-0'}`}>
-                    <iframe
-                      src={hoveredTattoo === item.id ? getInstagramEmbedUrl(item.instagramUrl) : ''}
-                      width="100%"
-                      height="100%"
-                      frameBorder="0"
-                      scrolling="no"
-                      allowTransparency="true"
-                      className="w-full h-full scale-150 pointer-events-none"
-                      title="Instagram Preview"
-                    />
-                  </div>
-                )}
               </div>
 
               {/* Overlay with button - only visible on hover */}
-              <div className={`absolute inset-0 bg-black/50 transition-opacity duration-500 flex flex-col justify-end p-6 ${hoveredTattoo === item.id ? 'opacity-100' : 'opacity-0'}`}>
-                <div className={`transform transition-transform duration-500 ${hoveredTattoo === item.id ? 'translate-y-0' : 'translate-y-full'}`}>
-                  <Button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openModal(item);
-                    }}
-                    className="bg-white text-black hover:bg-white/90 px-6 py-3 text-xs uppercase tracking-widest rounded-none"
-                  >
-                    Ver Mais
-                  </Button>
-                </div>
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100">
+                {item.instagramUrl && (
+                  <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                    <div className="bg-white/10 backdrop-blur-sm rounded-full p-4 mb-4">
+                      <Play size={32} className="text-white" fill="white" />
+                    </div>
+                    <Button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openModal(item);
+                      }}
+                      className="bg-white text-black hover:bg-white/90 px-6 py-3 text-xs uppercase tracking-widest rounded-none"
+                    >
+                      Ver Mais
+                    </Button>
+                  </div>
+                )}
               </div>
             </div>
           ))}
