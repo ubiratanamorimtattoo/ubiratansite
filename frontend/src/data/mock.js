@@ -27,8 +27,8 @@ export const tattooCategories = [
   },
   {
     id: 2,
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/80ctlnf5_005.JPG",
-    title: "",
+    image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/09dtlrs8_Gemini_Generated_Image_gi9q70gi9q70gi9q.png",
+    title: "Iguana Colorida",
     instagramUrl: "",
     description: ""
   },
