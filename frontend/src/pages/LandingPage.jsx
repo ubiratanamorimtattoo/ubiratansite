@@ -357,22 +357,6 @@ const StylesCarousel = () => {
           >
             <ChevronRight size={40} />
           </button>
-
-          {/* Dots Indicator */}
-          <div className="flex justify-center gap-2 mt-6">
-            {tattooStyles.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`h-2 rounded-full transition-all duration-500 ${
-                  index === currentIndex 
-                    ? 'bg-white w-8' 
-                    : 'bg-white/30 w-2 hover:bg-white/50'
-                }`}
-                aria-label={`Ir para estilo ${index + 1}`}
-              />
-            ))}
-          </div>
         </div>
       </div>
     </section>
