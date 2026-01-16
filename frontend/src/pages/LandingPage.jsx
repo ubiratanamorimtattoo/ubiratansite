@@ -387,24 +387,27 @@ const TattooSchool = () => {
   }, [nextWork]);
 
   return (
-    <section id="escola" className="py-24 md:py-32 bg-black">
+    <section id="escola" className="py-24 md:py-32 bg-black overflow-hidden">
       <div className="container-custom">
         {/* Banner Section */}
-        <div className="relative">
+        <div className="relative min-h-[500px] lg:min-h-[600px]">
           {/* Background Image - Right side with gradient blend */}
-          <div className="absolute inset-0 lg:left-1/3">
+          <div className="absolute inset-y-0 right-0 w-full lg:w-2/3">
             <img
               src={schoolData.image}
               alt="Escola de Tatuagem"
-              className="w-full h-full object-cover transform scale-x-[-1]"
+              className="w-full h-full object-cover object-center transform scale-x-[-1]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
+            {/* Multiple gradients for smooth blend */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 via-40% to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black/50" />
           </div>
 
           {/* Content */}
-          <div className="relative grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[500px]">
+          <div className="relative flex items-center min-h-[500px] lg:min-h-[600px]">
             {/* Left - Text Content */}
-            <div className="text-center lg:text-left py-12 lg:py-20">
+            <div className="text-center lg:text-left py-12 lg:py-20 lg:w-1/2">
               <span className="text-white/50 uppercase tracking-widest text-sm mb-4 block">
                 Aprenda com os melhores
               </span>
@@ -424,9 +427,6 @@ const TattooSchool = () => {
                 Quero Saber Mais
               </Button>
             </div>
-
-            {/* Right - Empty space for image */}
-            <div className="hidden lg:block" />
           </div>
         </div>
 
