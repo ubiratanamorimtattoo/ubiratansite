@@ -498,11 +498,11 @@ const AboutSection = () => {
               />
             </div>
             {/* Decorative Border */}
-            <div className="absolute -bottom-4 -right-4 w-full h-full border border-white/20 -z-10" />
+            <div className="absolute -bottom-4 -right-4 w-full h-full border border-white/20 -z-10 hidden lg:block" />
           </div>
 
           {/* Content */}
-          <div>
+          <div className="text-center lg:text-left">
             <p className="text-white/50 uppercase tracking-widest text-sm mb-4">
               {aboutData.title}
             </p>
