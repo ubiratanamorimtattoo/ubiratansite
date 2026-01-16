@@ -59,6 +59,34 @@ export const tattooCategories = [
     title: "São Miguel Arcanjo – Protetor e Guerreiro",
     instagramUrl: "https://www.instagram.com/reel/DSYNACFEklB/",
     description: "Representando a força divina, a justiça e a proteção contra todo mal, a tatuagem de São Miguel Arcanjo carrega um significado profundo de fé e coragem. Com sua espada erguida e postura firme, ele simboliza a luta constante entre o bem e o mal, sendo o guardião daqueles que buscam proteção espiritual e equilíbrio.\n\nEssa tattoo vai além da arte: é um escudo espiritual, um lembrete diário de que a fé fortalece, protege e guia os caminhos. São Miguel Arcanjo representa a vitória da luz sobre as sombras, trazendo segurança, determinação e confiança para quem carrega sua imagem na pele."
+  },
+  {
+    id: 7,
+    image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/9pblsgrh_Gemini_Generated_Image_cl4tqtcl4tqtcl4t.png",
+    title: "Buda Dourado",
+    instagramUrl: "",
+    description: ""
+  },
+  {
+    id: 8,
+    image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/a2cs64ac_Gemini_Generated_Image_2sb1zi2sb1zi2sb1.png",
+    title: "Caveira em Chamas",
+    instagramUrl: "",
+    description: ""
+  },
+  {
+    id: 9,
+    image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/r17ihv8r_Gemini_Generated_Image_92odzx92odzx92od.png",
+    title: "Woody - Toy Story",
+    instagramUrl: "",
+    description: ""
+  },
+  {
+    id: 10,
+    image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/i7o9w7bx_Gemini_Generated_Image_7ot9f07ot9f07ot9.png",
+    title: "Madre Teresa",
+    instagramUrl: "",
+    description: ""
   }
 ];
 
