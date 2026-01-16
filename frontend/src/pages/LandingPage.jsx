@@ -510,8 +510,8 @@ const LocationSection = () => {
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="font-serif text-3xl md:text-5xl text-black mb-4">Localização</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <h2 className="font-serif text-3xl md:text-5xl text-white mb-4">Localização</h2>
+          <p className="text-white/60 max-w-2xl mx-auto">
             Venha nos visitar e conhecer nosso espaço
           </p>
         </div>
@@ -520,40 +520,40 @@ const LocationSection = () => {
           {/* Address Info */}
           <div className="space-y-8">
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-black">
-                <MapPin className="text-white" size={24} />
+              <div className="p-3 bg-white">
+                <MapPin className="text-black" size={24} />
               </div>
               <div>
-                <h3 className="font-serif text-xl text-black mb-2">Endereço</h3>
-                <p className="text-gray-600">{locationData.address}</p>
-                <p className="text-gray-600">{locationData.city}</p>
-                <p className="text-gray-600">{locationData.postalCode}</p>
+                <h3 className="font-serif text-xl text-white mb-2">Endereço</h3>
+                <p className="text-white/60">{locationData.address}</p>
+                <p className="text-white/60">{locationData.city}</p>
+                <p className="text-white/60">{locationData.postalCode}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-black">
-                <Phone className="text-white" size={24} />
+              <div className="p-3 bg-white">
+                <Phone className="text-black" size={24} />
               </div>
               <div>
-                <h3 className="font-serif text-xl text-black mb-2">Telefone</h3>
-                <p className="text-gray-600">{contactData.phone}</p>
+                <h3 className="font-serif text-xl text-white mb-2">Telefone</h3>
+                <p className="text-white/60">{contactData.phone}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-black">
-                <Mail className="text-white" size={24} />
+              <div className="p-3 bg-white">
+                <Mail className="text-black" size={24} />
               </div>
               <div>
-                <h3 className="font-serif text-xl text-black mb-2">E-mail</h3>
-                <p className="text-gray-600">{contactData.email}</p>
+                <h3 className="font-serif text-xl text-white mb-2">E-mail</h3>
+                <p className="text-white/60">{contactData.email}</p>
               </div>
             </div>
 
             <Button
               onClick={() => window.open(`https://www.google.com/maps/search/${encodeURIComponent(locationData.fullAddress)}`, '_blank')}
-              className="bg-black text-white hover:bg-black/80 px-8 py-6 text-sm uppercase tracking-widest rounded-none mt-4"
+              className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none mt-4"
             >
               <ExternalLink size={18} className="mr-2" />
               Abrir no Google Maps
