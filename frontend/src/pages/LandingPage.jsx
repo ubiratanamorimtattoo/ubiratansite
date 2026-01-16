@@ -617,8 +617,8 @@ const Footer = () => {
         <div className="grid md:grid-cols-3 gap-12 md:gap-8">
           {/* Logo & Description */}
           <div>
-            <h3 className="font-serif text-2xl md:text-3xl text-black mb-4">Ubiratan Amorim</h3>
-            <p className="text-gray-600 mb-6">
+            <h3 className="font-serif text-2xl md:text-3xl text-white mb-4">Ubiratan Amorim</h3>
+            <p className="text-white/60 mb-6">
               Arte, expressão e técnica. Transformando ideias em arte permanente desde 2008.
             </p>
             {/* Social Links */}
@@ -627,7 +627,7 @@ const Footer = () => {
                 href="https://www.instagram.com/ubiratantattoostudio/"
                 target="_blank"
                 rel="noopener"
-                className="p-3 bg-black text-white hover:bg-gray-800 transition-colors"
+                className="p-3 bg-white text-black hover:bg-white/80 transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram size={20} />
@@ -636,7 +636,7 @@ const Footer = () => {
                 href="https://www.facebook.com/UbiratanTattooStudio"
                 target="_blank"
                 rel="noopener"
-                className="p-3 bg-black text-white hover:bg-gray-800 transition-colors"
+                className="p-3 bg-white text-black hover:bg-white/80 transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook size={20} />
@@ -645,7 +645,7 @@ const Footer = () => {
                 href={`https://api.whatsapp.com/send?phone=${contactData.whatsapp}`}
                 target="_blank"
                 rel="noopener"
-                className="p-3 bg-black text-white hover:bg-gray-800 transition-colors"
+                className="p-3 bg-white text-black hover:bg-white/80 transition-colors"
                 aria-label="WhatsApp"
               >
                 <MessageCircle size={20} />
@@ -655,13 +655,13 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-serif text-lg text-black mb-4">Links Rápidos</h4>
+            <h4 className="font-serif text-lg text-white mb-4">Links Rápidos</h4>
             <nav className="flex flex-col gap-3">
               {navigationLinks.map((link) => (
                 <a
                   key={link.id}
                   href={link.href}
-                  className="text-gray-600 hover:text-black transition-colors"
+                  className="text-white/60 hover:text-white transition-colors"
                 >
                   {link.label}
                 </a>
@@ -671,17 +671,17 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-serif text-lg text-black mb-4">Contato</h4>
+            <h4 className="font-serif text-lg text-white mb-4">Contato</h4>
             <div className="space-y-3">
-              <p className="text-gray-600 flex items-center gap-2">
+              <p className="text-white/60 flex items-center gap-2">
                 <Phone size={16} />
                 {contactData.phone}
               </p>
-              <p className="text-gray-600 flex items-center gap-2">
+              <p className="text-white/60 flex items-center gap-2">
                 <Mail size={16} />
                 {contactData.email}
               </p>
-              <p className="text-gray-600 flex items-center gap-2">
+              <p className="text-white/60 flex items-center gap-2">
                 <MapPin size={16} />
                 {locationData.city}
               </p>
@@ -690,8 +690,8 @@ const Footer = () => {
         </div>
 
         {/* Copyright */}
-        <div className="mt-16 pt-8 border-t border-gray-200 text-center">
-          <p className="text-gray-500 text-sm">
+        <div className="mt-16 pt-8 border-t border-gray-800 text-center">
+          <p className="text-white/50 text-sm">
             © {new Date().getFullYear()} Ubiratan Amorim. Todos os direitos reservados.
           </p>
         </div>
