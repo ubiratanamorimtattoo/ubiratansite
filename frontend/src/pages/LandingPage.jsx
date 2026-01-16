@@ -159,6 +159,7 @@ const HeroSection = () => {
 // Tattoo Gallery Grid Component
 const TattooCategories = () => {
   const [selectedTattoo, setSelectedTattoo] = useState(null);
+  const [showMore, setShowMore] = useState(false);
 
   const openModal = (item) => {
     if (item.instagramUrl) {
@@ -178,12 +179,21 @@ const TattooCategories = () => {
     return `${cleanUrl}embed/captioned/`;
   };
 
+  // Separar as primeiras 6 tattoos e as adicionais
+  const mainTattoos = tattooCategories.slice(0, 6);
+  const moreTattoos = tattooCategories.slice(6);
+
   return (
     <section id="estilos" className="py-24 md:py-32 bg-black">
       <div className="container-custom">
-        {/* Gallery Grid */}
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <h2 className="font-serif text-3xl md:text-5xl text-white">VER GALERIA</h2>
+        </div>
+
+        {/* Main Gallery Grid - First 6 */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-          {tattooCategories.map((item) => (
+          {mainTattoos.map((item) => (
             <div
               key={item.id}
               className="group relative overflow-hidden cursor-pointer bg-gray-900"
