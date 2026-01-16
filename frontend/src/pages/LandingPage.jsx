@@ -431,7 +431,7 @@ const TattooSchool = () => {
         </div>
 
         {/* Student Works Carousel */}
-        <div>
+        <div className="mt-20">
           <h3 className="font-serif text-2xl md:text-3xl text-white text-center mb-8">
             Resultados dos Nossos Alunos
           </h3>
