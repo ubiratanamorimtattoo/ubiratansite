@@ -1073,7 +1073,7 @@ const SchoolLocation = () => {
               </div>
               <div>
                 <h3 className="font-serif text-xl text-white mb-2">Telefone</h3>
-                <p className="text-gray-400">{contactData.phone}</p>
+                <p className="text-gray-400">(11) 93463-3755</p>
               </div>
             </div>
 
@@ -1083,7 +1083,7 @@ const SchoolLocation = () => {
               </div>
               <div>
                 <h3 className="font-serif text-xl text-white mb-2">E-mail</h3>
-                <p className="text-gray-400">{contactData.email}</p>
+                <p className="text-gray-400">Ubiratanschool@gmail.com</p>
               </div>
             </div>
 
