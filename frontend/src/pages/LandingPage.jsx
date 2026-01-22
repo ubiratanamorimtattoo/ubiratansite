@@ -887,7 +887,6 @@ const SchoolHero = () => {
                 alt={`Trabalho de aluno ${index + 1}`}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-black/20" />
             </div>
           ))}
           {/* Gradiente para suavizar a transição */}
