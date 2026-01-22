@@ -898,33 +898,43 @@ const SchoolHero = () => {
 };
 
 // Student Card Component with Carousel
-const StudentCard = ({ name, images, currentImage }) => (
-  <div className="bg-black rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/20">
-    <div className="aspect-square overflow-hidden relative">
-      {images.map((img, index) => (
-        <img
-          key={index}
-          src={img}
-          alt={`Trabalho de ${name}`}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-            index === currentImage ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{ objectPosition: 'center center' }}
-        />
-      ))}
+const StudentCard = ({ name, images, currentImage }) => {
+  return (
+    <div className="bg-black rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/20">
+      <div className="aspect-square overflow-hidden relative">
+        {images.map((img, index) => (
+          <div
+            key={index}
+            className={`absolute inset-0 transition-opacity duration-1000 ${
+              index === currentImage ? 'opacity-100 z-10' : 'opacity-0 z-0'
+            }`}
+          >
+            <img
+              src={img}
+              alt={`Trabalho de ${name}`}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        ))}
+      </div>
+      <div className="p-6 text-center">
+        <h3 className="font-serif text-xl text-white mb-2">{name}</h3>
+        <p className="text-gray-400 text-sm">Resultado após o curso</p>
+      </div>
     </div>
-    <div className="p-6 text-center">
-      <h3 className="font-serif text-xl text-white mb-2">{name}</h3>
-      <p className="text-gray-400 text-sm">Resultado após o curso</p>
-    </div>
-  </div>
-);
+  );
+};
 
 // School Student Results Section
 const SchoolResults = () => {
-  const [currentImage1, setCurrentImage1] = useState(0);
-  const [currentImage2, setCurrentImage2] = useState(0);
-  const [currentImage3, setCurrentImage3] = useState(0);
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTick(prev => prev + 1);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
 
   const aluno1Images = [
     "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/eflwt8a4_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg",
@@ -944,20 +954,6 @@ const SchoolResults = () => {
     "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/c7m6cp80_22222222.jpeg"
   ];
 
-  useEffect(() => {
-    console.log("SchoolResults useEffect triggered");
-    const timer = setInterval(() => {
-      console.log("Carousel rotating...");
-      setCurrentImage1(prev => (prev + 1) % 3);
-      setCurrentImage2(prev => (prev + 1) % 3);
-      setCurrentImage3(prev => (prev + 1) % 3);
-    }, 3000);
-    return () => {
-      console.log("Cleaning up timer");
-      clearInterval(timer);
-    };
-  }, []);
-
   return (
     <section className="py-16 md:py-24 bg-black">
       <div className="container-custom">
@@ -973,9 +969,9 @@ const SchoolResults = () => {
 
         {/* Results Grid */}
         <div className="grid md:grid-cols-3 gap-8">
-          <StudentCard name="Aluno 1" images={aluno1Images} currentImage={currentImage1} />
-          <StudentCard name="Aluno 2" images={aluno2Images} currentImage={currentImage2} />
-          <StudentCard name="Aluno 3" images={aluno3Images} currentImage={currentImage3} />
+          <StudentCard name="Aluno 1" images={aluno1Images} currentImage={tick % 3} />
+          <StudentCard name="Aluno 2" images={aluno2Images} currentImage={tick % 3} />
+          <StudentCard name="Aluno 3" images={aluno3Images} currentImage={tick % 3} />
         </div>
       </div>
     </section>
