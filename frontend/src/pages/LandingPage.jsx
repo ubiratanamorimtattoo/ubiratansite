@@ -969,7 +969,7 @@ const SchoolResults = () => {
                     src={img}
                     alt={`Trabalho de ${student.name}`}
                     className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
-                      index === currentImages[student.id] ? 'opacity-100' : 'opacity-0'
+                      index === student.currentImage ? 'opacity-100' : 'opacity-0'
                     }`}
                     style={{ objectPosition: 'center 30%' }}
                   />
