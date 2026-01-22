@@ -1159,7 +1159,6 @@ const UbiratanSchoolSection = () => {
     </div>
   );
 };
-};
 
 // Main Landing Page Component
 const LandingPage = () => {
