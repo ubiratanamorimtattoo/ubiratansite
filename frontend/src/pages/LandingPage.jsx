@@ -838,9 +838,9 @@ const SchoolHero = () => {
   }, [studentWorksImages.length]);
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-black pt-16" data-testid="school-hero">
+    <section className="relative min-h-screen w-full overflow-hidden bg-black" data-testid="school-hero">
       {/* Layout com duas colunas */}
-      <div className="absolute inset-0 pt-16 flex flex-col-reverse lg:flex-row">
+      <div className="absolute inset-0 flex flex-col-reverse lg:flex-row">
         
         {/* Lado Esquerdo (Desktop) / Embaixo (Mobile) - Textos da Escola */}
         <div className="relative w-full lg:w-1/2 h-auto py-8 lg:py-0 lg:h-full flex items-center justify-center bg-black z-10">
@@ -861,7 +861,7 @@ const SchoolHero = () => {
                 Conheça o Curso
               </a>
               <a 
-                href="https://wa.me/5511999999999" 
+                href="https://wa.me/5511934633755" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="px-8 py-3 border-2 border-white text-white font-medium rounded-full hover:bg-white hover:text-black transition-colors duration-300"
