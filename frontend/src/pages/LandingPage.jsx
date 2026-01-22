@@ -899,11 +899,44 @@ const SchoolHero = () => {
 
 // School Student Results Section
 const SchoolResults = () => {
+  const [currentImages, setCurrentImages] = useState({ 1: 0, 2: 0, 3: 0 });
+
   const studentResults = [
-    { id: 1, name: "Aluno 1", image: "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/eflwt8a4_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg" },
-    { id: 2, name: "Aluno 2", image: "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f6qflwuu_WhatsApp%20Image%202026-01-16%20at%2015.55.111.jpeg" },
-    { id: 3, name: "Aluno 3", image: "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f98bv8n5_WhatsApp%20Image%202026-01-16%20at%2015.55.112.jpeg" },
-  ];
+    { 
+      id: 1, 
+      name: "Aluno 1", 
+      images: [
+        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/eflwt8a4_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg",
+        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f6qflwuu_WhatsApp%20Image%202026-01-16%20at%2015.55.111.jpeg",
+        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f98bv8n5_WhatsApp%20Image%202026-01-16%20at%2015.55.112.jpeg"
+      ]
+    },
+    { 
+      id: 2, 
+      name: "Aluno 2", 
+      images: [] // Aguardando imagens
+    },
+    { 
+      id: 3, 
+      name: "Aluno 3", 
+      images: [] // Aguardando imagens
+    },
+  ].filter(item => item.images.length > 0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImages(prev => {
+        const newState = { ...prev };
+        studentResults.forEach(student => {
+          if (student.images.length > 1) {
+            newState[student.id] = (prev[student.id] + 1) % student.images.length;
+          }
+        });
+        return newState;
+      });
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <section className="py-16 md:py-24 bg-black">
@@ -922,12 +955,18 @@ const SchoolResults = () => {
         <div className="grid md:grid-cols-3 gap-8">
           {studentResults.map((student) => (
             <div key={student.id} className="bg-black rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/20">
-              <div className="aspect-square overflow-hidden">
-                <img
-                  src={student.image}
-                  alt={`Trabalho de ${student.name}`}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
+              <div className="aspect-square overflow-hidden relative">
+                {student.images.map((img, index) => (
+                  <img
+                    key={index}
+                    src={img}
+                    alt={`Trabalho de ${student.name}`}
+                    className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+                      index === currentImages[student.id] ? 'opacity-100' : 'opacity-0'
+                    }`}
+                    style={{ objectPosition: 'center 30%' }}
+                  />
+                ))}
               </div>
               <div className="p-6 text-center">
                 <h3 className="font-serif text-xl text-white mb-2">{student.name}</h3>
