@@ -788,19 +788,16 @@ const Footer = () => {
 
 // Floating WhatsApp Button Component
 const FloatingWhatsApp = ({ isSchoolMode }) => {
+  const whatsappNumber = isSchoolMode ? "5511934633755" : contactData.whatsapp;
   const message = encodeURIComponent(isSchoolMode 
     ? "Olá! Gostaria de saber mais sobre o curso da Ubiratan School." 
     : "Olá! Gostaria de agendar uma consulta.");
   return (
     <a
-      href={`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${message}`}
+      href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${message}`}
       target="_blank"
       rel="noopener noreferrer"
-      className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group ${
-        isSchoolMode 
-          ? 'bg-white hover:bg-gray-100 text-black border border-gray-300' 
-          : 'bg-green-500 hover:bg-green-600 text-white'
-      }`}
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group bg-green-500 hover:bg-green-600 text-white"
       aria-label="Contato via WhatsApp"
       data-testid="floating-whatsapp-btn"
     >
