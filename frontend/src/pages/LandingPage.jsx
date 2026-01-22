@@ -1151,7 +1151,7 @@ const SchoolFooter = () => {
                 <Facebook size={20} />
               </a>
               <a
-                href={`https://api.whatsapp.com/send?phone=${contactData.whatsapp}`}
+                href="https://api.whatsapp.com/send?phone=5511934633755"
                 target="_blank"
                 rel="noopener"
                 className="p-3 bg-white text-black hover:bg-gray-200 transition-colors rounded-lg"
@@ -1187,11 +1187,11 @@ const SchoolFooter = () => {
             <div className="space-y-3">
               <p className="text-gray-400 flex items-center gap-2 justify-center md:justify-start">
                 <Phone size={16} />
-                {contactData.phone}
+                (11) 93463-3755
               </p>
               <p className="text-gray-400 flex items-center gap-2 justify-center md:justify-start">
                 <Mail size={16} />
-                {contactData.email}
+                Ubiratanschool@gmail.com
               </p>
               <p className="text-gray-400 flex items-center gap-2 justify-center md:justify-start">
                 <MapPin size={16} />
