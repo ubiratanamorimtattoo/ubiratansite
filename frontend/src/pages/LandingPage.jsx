@@ -41,9 +41,7 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isSchoolMode 
-        ? 'bg-black/95 backdrop-blur-sm shadow-md' 
-        : isScrolled ? 'bg-black/95 backdrop-blur-sm' : 'bg-transparent'
+      isScrolled ? 'bg-black/95 backdrop-blur-sm' : 'bg-transparent'
     }`}>
       <div className="container-custom flex items-center justify-between py-4">
         {/* Desktop Navigation */}
