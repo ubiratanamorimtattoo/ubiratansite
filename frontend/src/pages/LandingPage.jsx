@@ -974,12 +974,12 @@ const SchoolAbout = () => {
             <span className="text-gray-500 uppercase tracking-widest text-sm mb-4 block">
               Sobre a Escola
             </span>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-gray-900 mb-8">
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-white mb-8">
               Ubiratan School
             </h2>
-            <div className="space-y-6 text-gray-600">
+            <div className="space-y-6 text-gray-400">
               <p className="leading-relaxed">
-                A <strong className="text-gray-900">Ubiratan School</strong> é referência em formação profissional de tatuadores. 
+                A <strong className="text-white">Ubiratan School</strong> é referência em formação profissional de tatuadores. 
                 Com mais de uma década de experiência no mercado e mais de 30 prêmios em convenções nacionais 
                 e internacionais, oferecemos uma metodologia única e prática.
               </p>
@@ -989,14 +989,14 @@ const SchoolAbout = () => {
                 de realismo, aquarela, fine line e muito mais.
               </p>
               <p className="leading-relaxed">
-                <strong className="text-gray-900">Diferenciais:</strong> Turmas reduzidas, material incluso, 
+                <strong className="text-white">Diferenciais:</strong> Turmas reduzidas, material incluso, 
                 certificação reconhecida, suporte pós-curso e networking com profissionais da área.
               </p>
             </div>
             <div className="mt-10">
               <Button
                 onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(schoolData.whatsappMessage)}`, '_blank')}
-                className="bg-gray-900 text-white hover:bg-gray-800 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
+                className="bg-white text-black hover:bg-gray-200 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
               >
                 Quero Me Inscrever
               </Button>
@@ -1011,14 +1011,14 @@ const SchoolAbout = () => {
 // School Location Section
 const SchoolLocation = () => {
   return (
-    <section className="py-16 md:py-24 bg-gray-50">
+    <section className="py-16 md:py-24 bg-gray-900">
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+          <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">
             Localização
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-400 max-w-2xl mx-auto">
             Venha nos conhecer pessoalmente
           </p>
         </div>
@@ -1027,24 +1027,24 @@ const SchoolLocation = () => {
           {/* Address Info */}
           <div className="space-y-8 text-center lg:text-left">
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
-              <div className="p-3 bg-gray-900 text-white rounded-lg">
+              <div className="p-3 bg-white text-black rounded-lg">
                 <MapPin size={24} />
               </div>
               <div>
-                <h3 className="font-serif text-xl text-gray-900 mb-2">Endereço</h3>
-                <p className="text-gray-600">{locationData.address}</p>
-                <p className="text-gray-600">{locationData.city}</p>
-                <p className="text-gray-600">{locationData.postalCode}</p>
+                <h3 className="font-serif text-xl text-white mb-2">Endereço</h3>
+                <p className="text-gray-400">{locationData.address}</p>
+                <p className="text-gray-400">{locationData.city}</p>
+                <p className="text-gray-400">{locationData.postalCode}</p>
               </div>
             </div>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
-              <div className="p-3 bg-gray-900 text-white rounded-lg">
+              <div className="p-3 bg-white text-black rounded-lg">
                 <Phone size={24} />
               </div>
               <div>
-                <h3 className="font-serif text-xl text-gray-900 mb-2">Telefone</h3>
-                <p className="text-gray-600">{contactData.phone}</p>
+                <h3 className="font-serif text-xl text-white mb-2">Telefone</h3>
+                <p className="text-gray-400">{contactData.phone}</p>
               </div>
             </div>
 
