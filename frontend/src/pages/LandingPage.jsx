@@ -903,37 +903,22 @@ const SchoolResults = () => {
   const [currentImage2, setCurrentImage2] = useState(0);
   const [currentImage3, setCurrentImage3] = useState(0);
 
-  const studentResults = [
-    { 
-      id: 1, 
-      name: "Aluno 1", 
-      images: [
-        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/eflwt8a4_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg",
-        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f6qflwuu_WhatsApp%20Image%202026-01-16%20at%2015.55.111.jpeg",
-        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f98bv8n5_WhatsApp%20Image%202026-01-16%20at%2015.55.112.jpeg"
-      ],
-      currentImage: currentImage1
-    },
-    { 
-      id: 2, 
-      name: "Aluno 2", 
-      images: [
-        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/m4jh4rt0_2.jpeg",
-        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2h6fo7uo_3.jpeg",
-        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/5lkegrd9_4.jpeg"
-      ],
-      currentImage: currentImage2
-    },
-    { 
-      id: 3, 
-      name: "Aluno 3", 
-      images: [
-        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2p8i12nk_11.jpeg",
-        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/pz9a8wlp_111.jpeg",
-        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/c7m6cp80_22222222.jpeg"
-      ],
-      currentImage: currentImage3
-    },
+  const aluno1Images = [
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/eflwt8a4_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f6qflwuu_WhatsApp%20Image%202026-01-16%20at%2015.55.111.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f98bv8n5_WhatsApp%20Image%202026-01-16%20at%2015.55.112.jpeg"
+  ];
+  
+  const aluno2Images = [
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/m4jh4rt0_2.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2h6fo7uo_3.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/5lkegrd9_4.jpeg"
+  ];
+  
+  const aluno3Images = [
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2p8i12nk_11.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/pz9a8wlp_111.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/c7m6cp80_22222222.jpeg"
   ];
 
   useEffect(() => {
@@ -944,6 +929,28 @@ const SchoolResults = () => {
     }, 3000);
     return () => clearInterval(timer);
   }, []);
+
+  const StudentCard = ({ name, images, currentImage }) => (
+    <div className="bg-black rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/20">
+      <div className="aspect-square overflow-hidden relative">
+        {images.map((img, index) => (
+          <img
+            key={index}
+            src={img}
+            alt={`Trabalho de ${name}`}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+              index === currentImage ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ objectPosition: 'center 30%' }}
+          />
+        ))}
+      </div>
+      <div className="p-6 text-center">
+        <h3 className="font-serif text-xl text-white mb-2">{name}</h3>
+        <p className="text-gray-400 text-sm">Resultado após o curso</p>
+      </div>
+    </div>
+  );
 
   return (
     <section className="py-16 md:py-24 bg-black">
@@ -960,27 +967,9 @@ const SchoolResults = () => {
 
         {/* Results Grid */}
         <div className="grid md:grid-cols-3 gap-8">
-          {studentResults.map((student) => (
-            <div key={student.id} className="bg-black rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/20">
-              <div className="aspect-square overflow-hidden relative">
-                {student.images.map((img, index) => (
-                  <img
-                    key={index}
-                    src={img}
-                    alt={`Trabalho de ${student.name}`}
-                    className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
-                      index === student.currentImage ? 'opacity-100' : 'opacity-0'
-                    }`}
-                    style={{ objectPosition: 'center 30%' }}
-                  />
-                ))}
-              </div>
-              <div className="p-6 text-center">
-                <h3 className="font-serif text-xl text-white mb-2">{student.name}</h3>
-                <p className="text-gray-400 text-sm">Resultado após o curso</p>
-              </div>
-            </div>
-          ))}
+          <StudentCard name="Aluno 1" images={aluno1Images} currentImage={currentImage1} />
+          <StudentCard name="Aluno 2" images={aluno2Images} currentImage={currentImage2} />
+          <StudentCard name="Aluno 3" images={aluno3Images} currentImage={currentImage3} />
         </div>
       </div>
     </section>
