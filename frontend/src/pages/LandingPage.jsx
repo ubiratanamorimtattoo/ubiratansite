@@ -1049,19 +1049,19 @@ const SchoolLocation = () => {
             </div>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
-              <div className="p-3 bg-gray-900 text-white rounded-lg">
+              <div className="p-3 bg-white text-black rounded-lg">
                 <Mail size={24} />
               </div>
               <div>
-                <h3 className="font-serif text-xl text-gray-900 mb-2">E-mail</h3>
-                <p className="text-gray-600">{contactData.email}</p>
+                <h3 className="font-serif text-xl text-white mb-2">E-mail</h3>
+                <p className="text-gray-400">{contactData.email}</p>
               </div>
             </div>
 
             <div className="flex justify-center lg:justify-start">
               <Button
                 onClick={() => window.open(`https://www.google.com/maps/search/${encodeURIComponent(locationData.fullAddress)}`, '_blank')}
-                className="bg-gray-900 text-white hover:bg-gray-800 px-8 py-6 text-sm uppercase tracking-widest rounded-none mt-4"
+                className="bg-white text-black hover:bg-gray-200 px-8 py-6 text-sm uppercase tracking-widest rounded-none mt-4"
               >
                 <ExternalLink size={18} className="mr-2" />
                 Abrir no Google Maps
@@ -1070,7 +1070,7 @@ const SchoolLocation = () => {
           </div>
 
           {/* Map */}
-          <div className="h-[400px] rounded-lg overflow-hidden shadow-xl">
+          <div className="h-[400px] rounded-lg overflow-hidden shadow-xl border border-gray-700">
             <iframe
               src={locationData.mapUrl}
               width="100%"
@@ -1092,13 +1092,13 @@ const SchoolLocation = () => {
 // School Footer
 const SchoolFooter = () => {
   return (
-    <footer className="py-12 md:py-16 bg-white border-t border-gray-200">
+    <footer className="py-12 md:py-16 bg-black border-t border-gray-800">
       <div className="container-custom">
         <div className="grid md:grid-cols-3 gap-12 md:gap-8">
           {/* Logo & Description */}
           <div className="text-center md:text-left">
-            <h3 className="font-serif text-2xl md:text-3xl text-gray-900 mb-4">Ubiratan School</h3>
-            <p className="text-gray-600 mb-6">
+            <h3 className="font-serif text-2xl md:text-3xl text-white mb-4">Ubiratan School</h3>
+            <p className="text-gray-400 mb-6">
               Formando tatuadores profissionais com excelência e dedicação desde 2008.
             </p>
             {/* Social Links */}
@@ -1107,7 +1107,7 @@ const SchoolFooter = () => {
                 href="https://www.instagram.com/ubiratantattoostudio/"
                 target="_blank"
                 rel="noopener"
-                className="p-3 bg-gray-900 text-white hover:bg-gray-800 transition-colors rounded-lg"
+                className="p-3 bg-white text-black hover:bg-gray-200 transition-colors rounded-lg"
                 aria-label="Instagram"
               >
                 <Instagram size={20} />
@@ -1116,7 +1116,7 @@ const SchoolFooter = () => {
                 href="https://www.facebook.com/UbiratanTattooStudio"
                 target="_blank"
                 rel="noopener"
-                className="p-3 bg-gray-900 text-white hover:bg-gray-800 transition-colors rounded-lg"
+                className="p-3 bg-white text-black hover:bg-gray-200 transition-colors rounded-lg"
                 aria-label="Facebook"
               >
                 <Facebook size={20} />
@@ -1125,7 +1125,7 @@ const SchoolFooter = () => {
                 href={`https://api.whatsapp.com/send?phone=${contactData.whatsapp}`}
                 target="_blank"
                 rel="noopener"
-                className="p-3 bg-gray-900 text-white hover:bg-gray-800 transition-colors rounded-lg"
+                className="p-3 bg-white text-black hover:bg-gray-200 transition-colors rounded-lg"
                 aria-label="WhatsApp"
               >
                 <MessageCircle size={20} />
