@@ -66,7 +66,7 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
           onClick={toggleSchoolMode}
           className={`group relative px-6 py-3 rounded-full text-sm font-semibold transition-all duration-500 transform hover:scale-105 overflow-hidden ${
             isSchoolMode
-              ? 'bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white shadow-lg hover:shadow-xl'
+              ? 'bg-gradient-to-r from-white via-gray-100 to-white text-black shadow-lg hover:shadow-xl'
               : 'bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 text-black shadow-lg hover:shadow-amber-500/50'
           }`}
           data-testid="toggle-mode-btn"
@@ -74,7 +74,7 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
           {/* Animated background shine effect */}
           <span className={`absolute inset-0 w-full h-full transition-all duration-500 ${
             isSchoolMode 
-              ? 'bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full'
+              ? 'bg-gradient-to-r from-transparent via-gray-300/30 to-transparent -translate-x-full group-hover:translate-x-full'
               : 'bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full'
           }`} style={{ transitionDuration: '700ms' }}></span>
           
@@ -105,7 +105,7 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className={`lg:hidden p-2 ${isSchoolMode ? 'text-gray-900' : 'text-white'}`}
+          className="lg:hidden p-2 text-white"
           aria-label="Toggle menu"
         >
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
