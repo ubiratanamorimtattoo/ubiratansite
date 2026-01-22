@@ -845,7 +845,7 @@ const SchoolHero = () => {
       <div className="absolute inset-0 pt-16 flex flex-col-reverse lg:flex-row">
         
         {/* Lado Esquerdo (Desktop) / Embaixo (Mobile) - Textos da Escola */}
-        <div className="relative w-full lg:w-1/2 h-auto py-8 lg:py-0 lg:h-full flex items-center justify-center bg-gradient-to-br from-black to-gray-900 z-10">
+        <div className="relative w-full lg:w-1/2 h-auto py-8 lg:py-0 lg:h-full flex items-center justify-center bg-black z-10">
           <div className="text-center px-8 md:px-16 lg:px-20">
             <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-white font-bold mb-4 leading-tight">
               Ubiratan School
