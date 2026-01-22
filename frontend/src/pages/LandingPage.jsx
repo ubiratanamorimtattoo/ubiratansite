@@ -900,10 +900,10 @@ const SchoolHero = () => {
 // School Student Results Section
 const SchoolResults = () => {
   const studentResults = [
-    { id: 1, name: "Aluno 1", image: studentWorks[0]?.image },
-    { id: 2, name: "Aluno 2", image: studentWorks[1]?.image },
-    { id: 3, name: "Aluno 3", image: studentWorks[2]?.image },
-  ].filter(item => item.image);
+    { id: 1, name: "Aluno 1", image: "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/eflwt8a4_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg" },
+    { id: 2, name: "Aluno 2", image: "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f6qflwuu_WhatsApp%20Image%202026-01-16%20at%2015.55.111.jpeg" },
+    { id: 3, name: "Aluno 3", image: "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f98bv8n5_WhatsApp%20Image%202026-01-16%20at%2015.55.112.jpeg" },
+  ];
 
   return (
     <section className="py-16 md:py-24 bg-black">
