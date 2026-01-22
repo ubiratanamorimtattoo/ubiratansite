@@ -1003,7 +1003,7 @@ const SchoolAbout = () => {
 // School Location Section
 const SchoolLocation = () => {
   return (
-    <section className="py-16 md:py-24 bg-gray-900">
+    <section className="py-16 md:py-24 bg-black">
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-12">
