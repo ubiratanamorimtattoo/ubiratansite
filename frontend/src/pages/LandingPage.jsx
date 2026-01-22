@@ -61,16 +61,45 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
           </nav>
         )}
 
-        {/* Toggle School Mode Button */}
+        {/* Toggle School Mode Button - Enhanced */}
         <button
           onClick={toggleSchoolMode}
-          className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+          className={`group relative px-6 py-3 rounded-full text-sm font-semibold transition-all duration-500 transform hover:scale-105 overflow-hidden ${
             isSchoolMode
-              ? 'bg-gray-900 text-white hover:bg-gray-800'
-              : 'bg-white text-black hover:bg-gray-100'
+              ? 'bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white shadow-lg hover:shadow-xl'
+              : 'bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 text-black shadow-lg hover:shadow-amber-500/50'
           }`}
+          data-testid="toggle-mode-btn"
         >
-          {isSchoolMode ? '✒️ Voltar ao Ubiratan Tattoo Studio' : '🎓 Ubiratan School'}
+          {/* Animated background shine effect */}
+          <span className={`absolute inset-0 w-full h-full transition-all duration-500 ${
+            isSchoolMode 
+              ? 'bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full'
+              : 'bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full'
+          }`} style={{ transitionDuration: '700ms' }}></span>
+          
+          {/* Button content */}
+          <span className="relative flex items-center gap-2">
+            {isSchoolMode ? (
+              <>
+                <span className="text-lg transform group-hover:rotate-12 transition-transform duration-300">✒️</span>
+                <span className="hidden sm:inline">Voltar ao Ubiratan Tattoo Studio</span>
+                <span className="sm:hidden">Voltar ao Studio</span>
+                <svg className="w-4 h-4 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+              </>
+            ) : (
+              <>
+                <span className="text-lg transform group-hover:scale-110 transition-transform duration-300">🎓</span>
+                <span className="hidden sm:inline">Ubiratan School</span>
+                <span className="sm:hidden">School</span>
+                <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </>
+            )}
+          </span>
         </button>
 
         {/* Mobile Menu Button */}
