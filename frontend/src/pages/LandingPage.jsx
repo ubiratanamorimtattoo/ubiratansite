@@ -1135,18 +1135,18 @@ const SchoolFooter = () => {
 
           {/* Quick Links */}
           <div className="text-center md:text-left">
-            <h4 className="font-serif text-lg text-gray-900 mb-4">Links Rápidos</h4>
+            <h4 className="font-serif text-lg text-white mb-4">Links Rápidos</h4>
             <nav className="flex flex-col gap-3">
-              <a href="#" className="text-gray-600 hover:text-gray-900 transition-colors">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">
                 Sobre o Curso
               </a>
-              <a href="#" className="text-gray-600 hover:text-gray-900 transition-colors">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">
                 Resultados dos Alunos
               </a>
-              <a href="#" className="text-gray-600 hover:text-gray-900 transition-colors">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">
                 Localização
               </a>
-              <a href="#" className="text-gray-600 hover:text-gray-900 transition-colors">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">
                 Contato
               </a>
             </nav>
@@ -1154,17 +1154,17 @@ const SchoolFooter = () => {
 
           {/* Contact Info */}
           <div className="text-center md:text-left">
-            <h4 className="font-serif text-lg text-gray-900 mb-4">Contato</h4>
+            <h4 className="font-serif text-lg text-white mb-4">Contato</h4>
             <div className="space-y-3">
-              <p className="text-gray-600 flex items-center gap-2 justify-center md:justify-start">
+              <p className="text-gray-400 flex items-center gap-2 justify-center md:justify-start">
                 <Phone size={16} />
                 {contactData.phone}
               </p>
-              <p className="text-gray-600 flex items-center gap-2 justify-center md:justify-start">
+              <p className="text-gray-400 flex items-center gap-2 justify-center md:justify-start">
                 <Mail size={16} />
                 {contactData.email}
               </p>
-              <p className="text-gray-600 flex items-center gap-2 justify-center md:justify-start">
+              <p className="text-gray-400 flex items-center gap-2 justify-center md:justify-start">
                 <MapPin size={16} />
                 {locationData.city}
               </p>
@@ -1173,7 +1173,7 @@ const SchoolFooter = () => {
         </div>
 
         {/* Copyright */}
-        <div className="mt-12 pt-8 border-t border-gray-200 text-center">
+        <div className="mt-12 pt-8 border-t border-gray-800 text-center">
           <p className="text-gray-500 text-sm">
             © {new Date().getFullYear()} Ubiratan School – Todos os direitos reservados
           </p>
@@ -1186,7 +1186,7 @@ const SchoolFooter = () => {
 // Complete School Section Component
 const UbiratanSchoolSection = () => {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-black">
       <SchoolHero />
       <SchoolResults />
       <SchoolAbout />
