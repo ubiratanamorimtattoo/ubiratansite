@@ -64,19 +64,11 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
         {/* Toggle School Mode Button - Enhanced */}
         <button
           onClick={toggleSchoolMode}
-          className={`group relative px-6 py-3 rounded-full text-sm font-semibold transition-all duration-500 transform hover:scale-105 overflow-hidden ${
-            isSchoolMode
-              ? 'bg-gradient-to-r from-white via-gray-100 to-white text-black shadow-lg hover:shadow-xl'
-              : 'bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 text-black shadow-lg hover:shadow-amber-500/50'
-          }`}
+          className="group relative px-6 py-3 rounded-full text-sm font-semibold transition-all duration-500 transform hover:scale-105 overflow-hidden bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 text-black shadow-lg hover:shadow-amber-500/50"
           data-testid="toggle-mode-btn"
         >
           {/* Animated background shine effect */}
-          <span className={`absolute inset-0 w-full h-full transition-all duration-500 ${
-            isSchoolMode 
-              ? 'bg-gradient-to-r from-transparent via-gray-300/30 to-transparent -translate-x-full group-hover:translate-x-full'
-              : 'bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full'
-          }`} style={{ transitionDuration: '700ms' }}></span>
+          <span className="absolute inset-0 w-full h-full transition-all duration-500 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full" style={{ transitionDuration: '700ms' }}></span>
           
           {/* Button content */}
           <span className="relative flex items-center gap-2">
