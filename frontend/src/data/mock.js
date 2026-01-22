@@ -26,17 +26,17 @@ export const tattooCategories = [
   },
   {
     id: 2,
-    image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/09dtlrs8_Gemini_Generated_Image_gi9q70gi9q70gi9q.png",
-    title: "Iguana Colorida",
-    instagramUrl: "",
-    description: ""
-  },
-  {
-    id: 3,
     image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/ma9jo4aa_DSC00350.JPG",
     title: "Super Mario para sempre na pele",
     instagramUrl: "https://www.instagram.com/p/DOzBROSEjwa/",
     description: "Uma homenagem clássica ao encanador mais amado dos videogames — Super Mario — eternizado na pele com cor, personalidade e nostalgia. Essa tattoo capta a energia dos jogos: aventura, superação e aquela sensação de voltar à infância toda vez que olha. Cada traço remete às fases, moedas, blocos e ao ícone que atravessou gerações e culturas. Não é só um personagem — é um símbolo de alegria, determinação e diversão ilimitada."
+  },
+  {
+    id: 3,
+    image: "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/09dtlrs8_Gemini_Generated_Image_gi9q70gi9q70gi9q.png",
+    title: "Iguana Colorida",
+    instagramUrl: "",
+    description: ""
   },
   {
     id: 4,
@@ -47,17 +47,17 @@ export const tattooCategories = [
   },
   {
     id: 5,
-    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/xur3c9mi_DSC01048.jpeg",
-    title: "Leões – Força, União e Liderança",
-    instagramUrl: "https://www.instagram.com/reel/DSBBawQkqFF/",
-    description: "A tatuagem de vários leões representa a união da força com a proteção. Cada leão simboliza coragem, poder e liderança, mas juntos eles carregam um significado ainda mais profundo: família, irmandade, lealdade e proteção mútua. É a imagem do instinto de cuidar, defender e permanecer firme diante de qualquer desafio.\n\nEssa tattoo expressa domínio emocional, respeito e equilíbrio entre força e sabedoria. Os leões juntos representam quem lidera sem oprimir, protege sem hesitar e enfrenta a vida com honra e determinação."
-  },
-  {
-    id: 6,
     image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/kesyz92l_DSC01200.jpeg",
     title: "São Miguel Arcanjo – Protetor e Guerreiro",
     instagramUrl: "https://www.instagram.com/reel/DSYNACFEklB/",
     description: "Representando a força divina, a justiça e a proteção contra todo mal, a tatuagem de São Miguel Arcanjo carrega um significado profundo de fé e coragem. Com sua espada erguida e postura firme, ele simboliza a luta constante entre o bem e o mal, sendo o guardião daqueles que buscam proteção espiritual e equilíbrio.\n\nEssa tattoo vai além da arte: é um escudo espiritual, um lembrete diário de que a fé fortalece, protege e guia os caminhos. São Miguel Arcanjo representa a vitória da luz sobre as sombras, trazendo segurança, determinação e confiança para quem carrega sua imagem na pele."
+  },
+  {
+    id: 6,
+    image: "https://customer-assets.emergentagent.com/job_3f94c237-bce3-4f5a-a151-d09057fdbab3/artifacts/xur3c9mi_DSC01048.jpeg",
+    title: "Leões – Força, União e Liderança",
+    instagramUrl: "https://www.instagram.com/reel/DSBBawQkqFF/",
+    description: "A tatuagem de vários leões representa a união da força com a proteção. Cada leão simboliza coragem, poder e liderança, mas juntos eles carregam um significado ainda mais profundo: família, irmandade, lealdade e proteção mútua. É a imagem do instinto de cuidar, defender e permanecer firme diante de qualquer desafio.\n\nEssa tattoo expressa domínio emocional, respeito e equilíbrio entre força e sabedoria. Os leões juntos representam quem lidera sem oprimir, protege sem hesitar e enfrenta a vida com honra e determinação."
   },
   {
     id: 7,
