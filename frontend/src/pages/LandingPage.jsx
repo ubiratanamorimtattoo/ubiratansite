@@ -61,13 +61,6 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
           </nav>
         )}
 
-        {/* School Mode Navigation */}
-        {isSchoolMode && (
-          <div className="hidden lg:flex items-center gap-8 flex-1">
-            <span className="font-serif text-2xl text-gray-900 font-bold">Ubiratan School</span>
-          </div>
-        )}
-
         {/* Toggle School Mode Button */}
         <button
           onClick={toggleSchoolMode}
