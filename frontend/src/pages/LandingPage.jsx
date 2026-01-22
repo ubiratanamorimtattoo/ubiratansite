@@ -909,7 +909,7 @@ const SchoolResults = () => {
   ].filter(item => item.image);
 
   return (
-    <section className="py-16 md:py-24 bg-gray-900">
+    <section className="py-16 md:py-24 bg-black">
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-12">
@@ -924,7 +924,7 @@ const SchoolResults = () => {
         {/* Results Grid */}
         <div className="grid md:grid-cols-3 gap-8">
           {studentResults.map((student) => (
-            <div key={student.id} className="bg-black rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-800">
+            <div key={student.id} className="bg-black rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/20">
               <div className="aspect-square overflow-hidden">
                 <img
                   src={student.image}
@@ -934,7 +934,7 @@ const SchoolResults = () => {
               </div>
               <div className="p-6 text-center">
                 <h3 className="font-serif text-xl text-white mb-2">{student.name}</h3>
-                <p className="text-gray-500 text-sm">Resultado após o curso</p>
+                <p className="text-gray-400 text-sm">Resultado após o curso</p>
               </div>
             </div>
           ))}
