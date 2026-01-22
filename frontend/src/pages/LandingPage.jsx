@@ -808,50 +808,74 @@ const FloatingWhatsApp = ({ isSchoolMode }) => {
 const SchoolHero = () => {
   const [currentImage, setCurrentImage] = useState(0);
   
-  const schoolBannerImages = [
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/i1pf2bep_IMG_2363.jpg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/8xvyngzr_IMG_2367.jpg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/nocaoxu8_WhatsApp%20Image%202024-10-31%20at%2019.49.01%20%281%29.jpg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/n9aw6hkq_2.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/rzwbozhk_11.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/o9nijzai_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg"
+  // Foto principal do Ubiratan (lado direito)
+  const mainImage = "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/oqaymtow_ChatGPT%20Image%2015%20de%20jan.%20de%202026%2C%2018_20_29.png";
+  
+  // Carrossel de trabalhos dos alunos (lado esquerdo)
+  const studentWorksImages = [
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/v8p6rz04_2.jpeg",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/htt0mdj3_3.jpeg",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/dv7a1dw9_11.jpeg",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/kgovopdq_22222222.jpeg",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/bs23vccm_WhatsApp%20Image%202026-01-16%20at%2015.55.111.jpeg",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/zpqihdko_WhatsApp%20Image%202026-01-16%20at%2015.55.112.jpeg"
   ];
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % schoolBannerImages.length);
+      setCurrentImage((prev) => (prev + 1) % studentWorksImages.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, [schoolBannerImages.length]);
+  }, [studentWorksImages.length]);
 
   return (
-    <section className="pt-16 bg-white">
-      {/* Carrossel de uma imagem */}
-      <div className="relative h-[50vh] md:h-[60vh] lg:h-[70vh] w-full overflow-hidden">
-        {schoolBannerImages.map((img, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
-              index === currentImage ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <img
-              src={img}
-              alt={`Escola ${index + 1}`}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        ))}
+    <section className="relative h-screen w-full overflow-hidden bg-white pt-16">
+      {/* Layout com duas colunas */}
+      <div className="absolute inset-0 pt-16 flex">
+        {/* Lado Esquerdo - Carrossel de trabalhos dos alunos */}
+        <div className="relative w-full lg:w-1/2 h-full">
+          {studentWorksImages.map((img, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ${
+                index === currentImage ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <img
+                src={img}
+                alt={`Trabalho ${index + 1}`}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-white/20" />
+            </div>
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white lg:to-white" />
+        </div>
+
+        {/* Lado Direito - Foto do Ubiratan */}
+        <div className="hidden lg:block absolute right-0 top-16 w-1/2 h-full">
+          <img
+            src={mainImage}
+            alt="Ubiratan"
+            className="w-full h-full object-cover object-top"
+          />
+          <div className="absolute inset-0 bg-gradient-to-l from-transparent to-white/50" />
+        </div>
       </div>
-      
-      {/* Texto pequeno centralizado */}
-      <div className="py-6 text-center">
-        <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">
-          Formação Profissional
-        </p>
-        <h1 className="text-xs md:text-sm text-gray-500 font-light">
-          Do zero ao avançado com metodologia prática e foco no mercado real
-        </h1>
+
+      {/* Gradiente inferior */}
+      <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-white to-transparent z-10" />
+
+      {/* Content - Texto no fundo */}
+      <div className="absolute bottom-8 md:bottom-12 left-0 right-0 px-6 md:px-16 z-20">
+        <div className="text-center max-w-3xl mx-auto">
+          <h1 className="font-serif text-2xl md:text-3xl lg:text-4xl text-gray-900 font-bold mb-2 leading-tight">
+            Ubiratan School
+          </h1>
+          <p className="text-gray-600 text-xs md:text-sm max-w-2xl mx-auto italic font-light leading-relaxed">
+            "Do zero ao avançado com metodologia prática e foco no mercado real"
+          </p>
+        </div>
       </div>
     </section>
   );
