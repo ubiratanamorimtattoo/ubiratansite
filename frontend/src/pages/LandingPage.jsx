@@ -937,9 +937,9 @@ const SchoolResults = () => {
   }, []);
 
   const aluno1Images = [
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/eflwt8a4_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f6qflwuu_WhatsApp%20Image%202026-01-16%20at%2015.55.111.jpeg",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f98bv8n5_WhatsApp%20Image%202026-01-16%20at%2015.55.112.jpeg"
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/juuqm99t_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_44_50.png",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/w9mxp982_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_41_27.png",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/lnmocvve_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_40_18.png"
   ];
   
   const aluno2Images = [
