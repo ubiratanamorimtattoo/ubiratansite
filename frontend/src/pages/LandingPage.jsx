@@ -822,12 +822,9 @@ const SchoolHero = () => {
   
   // Carrossel de trabalhos dos alunos (lado direito)
   const studentWorksImages = [
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/v8p6rz04_2.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/htt0mdj3_3.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/dv7a1dw9_11.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/kgovopdq_22222222.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/bs23vccm_WhatsApp%20Image%202026-01-16%20at%2015.55.111.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/zpqihdko_WhatsApp%20Image%202026-01-16%20at%2015.55.112.jpeg"
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/eflwt8a4_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f6qflwuu_WhatsApp%20Image%202026-01-16%20at%2015.55.111.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f98bv8n5_WhatsApp%20Image%202026-01-16%20at%2015.55.112.jpeg"
   ];
 
   useEffect(() => {
