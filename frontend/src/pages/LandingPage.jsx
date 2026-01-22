@@ -914,7 +914,11 @@ const SchoolResults = () => {
     { 
       id: 2, 
       name: "Aluno 2", 
-      images: [] // Aguardando imagens
+      images: [
+        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/m4jh4rt0_2.jpeg",
+        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2h6fo7uo_3.jpeg",
+        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/5lkegrd9_4.jpeg"
+      ]
     },
     { 
       id: 3, 
