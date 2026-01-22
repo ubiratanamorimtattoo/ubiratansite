@@ -775,21 +775,390 @@ const Footer = () => {
 };
 
 // Floating WhatsApp Button Component
-const FloatingWhatsApp = () => {
-  const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta.");
+const FloatingWhatsApp = ({ isSchoolMode }) => {
+  const message = encodeURIComponent(isSchoolMode 
+    ? "Olá! Gostaria de saber mais sobre o curso da Ubiratan School." 
+    : "Olá! Gostaria de agendar uma consulta.");
   return (
     <a
       href={`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${message}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group"
-      aria-label="Agendar consulta via WhatsApp"
+      className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group ${
+        isSchoolMode 
+          ? 'bg-gray-900 hover:bg-gray-800 text-white' 
+          : 'bg-green-500 hover:bg-green-600 text-white'
+      }`}
+      aria-label="Contato via WhatsApp"
       data-testid="floating-whatsapp-btn"
     >
       <MessageCircle size={24} className="group-hover:animate-pulse" />
-      <span className="font-medium text-sm hidden sm:inline">Agendar Consulta</span>
+      <span className="font-medium text-sm hidden sm:inline">
+        {isSchoolMode ? 'Fale Conosco' : 'Agendar Consulta'}
+      </span>
     </a>
   );
+};
+
+// ============================================
+// UBIRATAN SCHOOL SECTION - MODO ESCOLA
+// ============================================
+
+// School Hero Section
+const SchoolHero = () => {
+  const [currentImage, setCurrentImage] = useState(0);
+  
+  const schoolImages = [
+    studentWorks[0]?.image,
+    studentWorks[1]?.image,
+    studentWorks[2]?.image,
+  ].filter(Boolean);
+
+  useEffect(() => {
+    if (schoolImages.length > 0) {
+      const timer = setInterval(() => {
+        setCurrentImage((prev) => (prev + 1) % schoolImages.length);
+      }, 4000);
+      return () => clearInterval(timer);
+    }
+  }, [schoolImages.length]);
+
+  return (
+    <section className="pt-24 pb-16 md:pt-32 md:pb-24 bg-white">
+      <div className="container-custom">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left - Text Content */}
+          <div className="text-center lg:text-left">
+            <span className="text-gray-500 uppercase tracking-widest text-sm mb-4 block">
+              Formação Profissional
+            </span>
+            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 mb-6 leading-tight">
+              Formação Profissional em Tatuagem
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-600 font-light mb-8">
+              Do zero ao avançado com metodologia prática e foco no mercado real
+            </p>
+            <Button
+              onClick={() => {
+                const element = document.querySelector('#school-about');
+                if (element) element.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="bg-gray-900 text-white hover:bg-gray-800 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
+            >
+              Conheça o Curso
+            </Button>
+          </div>
+
+          {/* Right - Image Carousel */}
+          <div className="relative h-[400px] md:h-[500px] overflow-hidden rounded-lg shadow-2xl">
+            {schoolImages.map((img, index) => (
+              <div
+                key={index}
+                className={`absolute inset-0 transition-opacity duration-1000 ${
+                  index === currentImage ? 'opacity-100' : 'opacity-0'
+                }`}
+              >
+                <img
+                  src={img}
+                  alt={`Ambiente de aula ${index + 1}`}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// School Student Results Section
+const SchoolResults = () => {
+  const studentResults = [
+    { id: 1, name: "Aluno 1", image: studentWorks[0]?.image },
+    { id: 2, name: "Aluno 2", image: studentWorks[1]?.image },
+    { id: 3, name: "Aluno 3", image: studentWorks[2]?.image },
+  ].filter(item => item.image);
+
+  return (
+    <section className="py-16 md:py-24 bg-gray-50">
+      <div className="container-custom">
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+            Resultados dos Alunos
+          </h2>
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            Veja o que nossos alunos conquistaram após a formação
+          </p>
+        </div>
+
+        {/* Results Grid */}
+        <div className="grid md:grid-cols-3 gap-8">
+          {studentResults.map((student) => (
+            <div key={student.id} className="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <div className="aspect-square overflow-hidden">
+                <img
+                  src={student.image}
+                  alt={`Trabalho de ${student.name}`}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6 text-center">
+                <h3 className="font-serif text-xl text-gray-900 mb-2">{student.name}</h3>
+                <p className="text-gray-500 text-sm">Resultado após o curso</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// School About Section
+const SchoolAbout = () => {
+  return (
+    <section id="school-about" className="py-16 md:py-24 bg-white">
+      <div className="container-custom">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Image */}
+          <div className="relative">
+            <div className="aspect-[4/5] overflow-hidden rounded-lg shadow-xl">
+              <img
+                src={schoolData.image}
+                alt="Ubiratan School"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="text-center lg:text-left">
+            <span className="text-gray-500 uppercase tracking-widest text-sm mb-4 block">
+              Sobre a Escola
+            </span>
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-gray-900 mb-8">
+              Ubiratan School
+            </h2>
+            <div className="space-y-6 text-gray-600">
+              <p className="leading-relaxed">
+                A <strong className="text-gray-900">Ubiratan School</strong> é referência em formação profissional de tatuadores. 
+                Com mais de uma década de experiência no mercado e mais de 30 prêmios em convenções nacionais 
+                e internacionais, oferecemos uma metodologia única e prática.
+              </p>
+              <p className="leading-relaxed">
+                Nossa abordagem vai além da técnica: preparamos você para o mercado real, 
+                com acompanhamento personalizado, desde os fundamentos até técnicas avançadas 
+                de realismo, aquarela, fine line e muito mais.
+              </p>
+              <p className="leading-relaxed">
+                <strong className="text-gray-900">Diferenciais:</strong> Turmas reduzidas, material incluso, 
+                certificação reconhecida, suporte pós-curso e networking com profissionais da área.
+              </p>
+            </div>
+            <div className="mt-10">
+              <Button
+                onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(schoolData.whatsappMessage)}`, '_blank')}
+                className="bg-gray-900 text-white hover:bg-gray-800 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
+              >
+                Quero Me Inscrever
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// School Location Section
+const SchoolLocation = () => {
+  return (
+    <section className="py-16 md:py-24 bg-gray-50">
+      <div className="container-custom">
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+            Localização
+          </h2>
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            Venha nos conhecer pessoalmente
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Address Info */}
+          <div className="space-y-8 text-center lg:text-left">
+            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
+              <div className="p-3 bg-gray-900 text-white rounded-lg">
+                <MapPin size={24} />
+              </div>
+              <div>
+                <h3 className="font-serif text-xl text-gray-900 mb-2">Endereço</h3>
+                <p className="text-gray-600">{locationData.address}</p>
+                <p className="text-gray-600">{locationData.city}</p>
+                <p className="text-gray-600">{locationData.postalCode}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
+              <div className="p-3 bg-gray-900 text-white rounded-lg">
+                <Phone size={24} />
+              </div>
+              <div>
+                <h3 className="font-serif text-xl text-gray-900 mb-2">Telefone</h3>
+                <p className="text-gray-600">{contactData.phone}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
+              <div className="p-3 bg-gray-900 text-white rounded-lg">
+                <Mail size={24} />
+              </div>
+              <div>
+                <h3 className="font-serif text-xl text-gray-900 mb-2">E-mail</h3>
+                <p className="text-gray-600">{contactData.email}</p>
+              </div>
+            </div>
+
+            <div className="flex justify-center lg:justify-start">
+              <Button
+                onClick={() => window.open(`https://www.google.com/maps/search/${encodeURIComponent(locationData.fullAddress)}`, '_blank')}
+                className="bg-gray-900 text-white hover:bg-gray-800 px-8 py-6 text-sm uppercase tracking-widest rounded-none mt-4"
+              >
+                <ExternalLink size={18} className="mr-2" />
+                Abrir no Google Maps
+              </Button>
+            </div>
+          </div>
+
+          {/* Map */}
+          <div className="h-[400px] rounded-lg overflow-hidden shadow-xl">
+            <iframe
+              src={locationData.mapUrl}
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Localização da Escola"
+              className="w-full h-full"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// School Footer
+const SchoolFooter = () => {
+  return (
+    <footer className="py-12 md:py-16 bg-white border-t border-gray-200">
+      <div className="container-custom">
+        <div className="grid md:grid-cols-3 gap-12 md:gap-8">
+          {/* Logo & Description */}
+          <div className="text-center md:text-left">
+            <h3 className="font-serif text-2xl md:text-3xl text-gray-900 mb-4">Ubiratan School</h3>
+            <p className="text-gray-600 mb-6">
+              Formando tatuadores profissionais com excelência e dedicação desde 2008.
+            </p>
+            {/* Social Links */}
+            <div className="flex gap-4 justify-center md:justify-start">
+              <a
+                href="https://www.instagram.com/ubiratantattoostudio/"
+                target="_blank"
+                rel="noopener"
+                className="p-3 bg-gray-900 text-white hover:bg-gray-800 transition-colors rounded-lg"
+                aria-label="Instagram"
+              >
+                <Instagram size={20} />
+              </a>
+              <a
+                href="https://www.facebook.com/UbiratanTattooStudio"
+                target="_blank"
+                rel="noopener"
+                className="p-3 bg-gray-900 text-white hover:bg-gray-800 transition-colors rounded-lg"
+                aria-label="Facebook"
+              >
+                <Facebook size={20} />
+              </a>
+              <a
+                href={`https://api.whatsapp.com/send?phone=${contactData.whatsapp}`}
+                target="_blank"
+                rel="noopener"
+                className="p-3 bg-gray-900 text-white hover:bg-gray-800 transition-colors rounded-lg"
+                aria-label="WhatsApp"
+              >
+                <MessageCircle size={20} />
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div className="text-center md:text-left">
+            <h4 className="font-serif text-lg text-gray-900 mb-4">Links Rápidos</h4>
+            <nav className="flex flex-col gap-3">
+              <a href="#" className="text-gray-600 hover:text-gray-900 transition-colors">
+                Sobre o Curso
+              </a>
+              <a href="#" className="text-gray-600 hover:text-gray-900 transition-colors">
+                Resultados dos Alunos
+              </a>
+              <a href="#" className="text-gray-600 hover:text-gray-900 transition-colors">
+                Localização
+              </a>
+              <a href="#" className="text-gray-600 hover:text-gray-900 transition-colors">
+                Contato
+              </a>
+            </nav>
+          </div>
+
+          {/* Contact Info */}
+          <div className="text-center md:text-left">
+            <h4 className="font-serif text-lg text-gray-900 mb-4">Contato</h4>
+            <div className="space-y-3">
+              <p className="text-gray-600 flex items-center gap-2 justify-center md:justify-start">
+                <Phone size={16} />
+                {contactData.phone}
+              </p>
+              <p className="text-gray-600 flex items-center gap-2 justify-center md:justify-start">
+                <Mail size={16} />
+                {contactData.email}
+              </p>
+              <p className="text-gray-600 flex items-center gap-2 justify-center md:justify-start">
+                <MapPin size={16} />
+                {locationData.city}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Copyright */}
+        <div className="mt-12 pt-8 border-t border-gray-200 text-center">
+          <p className="text-gray-500 text-sm">
+            © {new Date().getFullYear()} Ubiratan School – Todos os direitos reservados
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+// Complete School Section Component
+const UbiratanSchoolSection = () => {
+  return (
+    <div className="min-h-screen bg-white">
+      <SchoolHero />
+      <SchoolResults />
+      <SchoolAbout />
+      <SchoolLocation />
+      <SchoolFooter />
+    </div>
+  );
+};
 };
 
 // Main Landing Page Component
