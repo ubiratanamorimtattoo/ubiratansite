@@ -848,24 +848,24 @@ const SchoolHero = () => {
   }, [studentWorksImages.length]);
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-white pt-16" data-testid="school-hero">
+    <section className="relative min-h-screen w-full overflow-hidden bg-black pt-16" data-testid="school-hero">
       {/* Layout com duas colunas */}
       <div className="absolute inset-0 pt-16 flex flex-col-reverse lg:flex-row">
         
         {/* Lado Esquerdo (Desktop) / Embaixo (Mobile) - Textos da Escola */}
-        <div className="relative w-full lg:w-1/2 h-auto py-8 lg:py-0 lg:h-full flex items-center justify-center bg-gradient-to-br from-gray-50 to-white z-10">
+        <div className="relative w-full lg:w-1/2 h-auto py-8 lg:py-0 lg:h-full flex items-center justify-center bg-gradient-to-br from-black to-gray-900 z-10">
           <div className="text-center px-8 md:px-16 lg:px-20">
-            <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-gray-900 font-bold mb-4 leading-tight">
+            <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-white font-bold mb-4 leading-tight">
               Ubiratan School
             </h1>
-            <div className="w-24 h-1 bg-gray-900 mx-auto mb-6"></div>
-            <p className="text-gray-600 text-sm md:text-base lg:text-lg max-w-md mx-auto italic font-light leading-relaxed mb-6 lg:mb-8">
+            <div className="w-24 h-1 bg-white mx-auto mb-6"></div>
+            <p className="text-gray-300 text-sm md:text-base lg:text-lg max-w-md mx-auto italic font-light leading-relaxed mb-6 lg:mb-8">
               "Do zero ao avançado com metodologia prática e foco no mercado real"
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
                 href="#school-about" 
-                className="px-8 py-3 bg-gray-900 text-white font-medium rounded-full hover:bg-gray-800 transition-colors duration-300"
+                className="px-8 py-3 bg-white text-black font-medium rounded-full hover:bg-gray-200 transition-colors duration-300"
                 data-testid="school-hero-cta"
               >
                 Conheça o Curso
@@ -874,7 +874,7 @@ const SchoolHero = () => {
                 href="https://wa.me/5511999999999" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="px-8 py-3 border-2 border-gray-900 text-gray-900 font-medium rounded-full hover:bg-gray-900 hover:text-white transition-colors duration-300"
+                className="px-8 py-3 border-2 border-white text-white font-medium rounded-full hover:bg-white hover:text-black transition-colors duration-300"
                 data-testid="school-hero-whatsapp"
               >
                 Fale Conosco
@@ -897,7 +897,7 @@ const SchoolHero = () => {
                 alt={`Trabalho de aluno ${index + 1}`}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-black/10" />
+              <div className="absolute inset-0 bg-black/20" />
             </div>
           ))}
           {/* Gradiente para suavizar a transição */}
