@@ -991,7 +991,7 @@ const SchoolAbout = () => {
           <div className="relative">
             <div className="aspect-[4/5] overflow-hidden rounded-lg shadow-xl">
               <img
-                src={schoolData.image}
+                src="https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/fy2g8zbb_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_24_18.png"
                 alt="Ubiratan School"
                 className="w-full h-full object-cover"
               />
@@ -1024,7 +1024,7 @@ const SchoolAbout = () => {
             </div>
             <div className="mt-10">
               <Button
-                onClick={() => window.open(`https://api.whatsapp.com/send?phone=${contactData.whatsapp}&text=${encodeURIComponent(schoolData.whatsappMessage)}`, '_blank')}
+                onClick={() => window.open(`https://api.whatsapp.com/send?phone=5511934633755&text=${encodeURIComponent("Olá! Gostaria de saber mais sobre o curso da Ubiratan School.")}`, '_blank')}
                 className="bg-white text-black hover:bg-gray-200 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
               >
                 Quero Me Inscrever
