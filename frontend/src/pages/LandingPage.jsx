@@ -1130,7 +1130,7 @@ const SchoolFooter = () => {
             {/* Social Links */}
             <div className="flex gap-4 justify-center md:justify-start">
               <a
-                href="https://www.instagram.com/ubiratantattoostudio/"
+                href="https://www.instagram.com/ubiratan_school/"
                 target="_blank"
                 rel="noopener"
                 className="p-3 bg-white text-black hover:bg-gray-200 transition-colors rounded-lg"
