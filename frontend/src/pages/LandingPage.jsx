@@ -897,6 +897,29 @@ const SchoolHero = () => {
   );
 };
 
+// Student Card Component with Carousel
+const StudentCard = ({ name, images, currentImage }) => (
+  <div className="bg-black rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/20">
+    <div className="aspect-square overflow-hidden relative">
+      {images.map((img, index) => (
+        <img
+          key={index}
+          src={img}
+          alt={`Trabalho de ${name}`}
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+            index === currentImage ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{ objectPosition: 'center 30%' }}
+        />
+      ))}
+    </div>
+    <div className="p-6 text-center">
+      <h3 className="font-serif text-xl text-white mb-2">{name}</h3>
+      <p className="text-gray-400 text-sm">Resultado após o curso</p>
+    </div>
+  </div>
+);
+
 // School Student Results Section
 const SchoolResults = () => {
   const [currentImage1, setCurrentImage1] = useState(0);
@@ -922,35 +945,18 @@ const SchoolResults = () => {
   ];
 
   useEffect(() => {
+    console.log("SchoolResults useEffect triggered");
     const timer = setInterval(() => {
+      console.log("Carousel rotating...");
       setCurrentImage1(prev => (prev + 1) % 3);
       setCurrentImage2(prev => (prev + 1) % 3);
       setCurrentImage3(prev => (prev + 1) % 3);
     }, 3000);
-    return () => clearInterval(timer);
+    return () => {
+      console.log("Cleaning up timer");
+      clearInterval(timer);
+    };
   }, []);
-
-  const StudentCard = ({ name, images, currentImage }) => (
-    <div className="bg-black rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/20">
-      <div className="aspect-square overflow-hidden relative">
-        {images.map((img, index) => (
-          <img
-            key={index}
-            src={img}
-            alt={`Trabalho de ${name}`}
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
-              index === currentImage ? 'opacity-100' : 'opacity-0'
-            }`}
-            style={{ objectPosition: 'center 30%' }}
-          />
-        ))}
-      </div>
-      <div className="p-6 text-center">
-        <h3 className="font-serif text-xl text-white mb-2">{name}</h3>
-        <p className="text-gray-400 text-sm">Resultado após o curso</p>
-      </div>
-    </div>
-  );
 
   return (
     <section className="py-16 md:py-24 bg-black">
