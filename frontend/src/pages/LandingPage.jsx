@@ -828,16 +828,12 @@ const SchoolHero = () => {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-white pt-16" data-testid="school-hero">
       {/* Layout com duas colunas */}
-      <div className="absolute inset-0 pt-16 flex flex-col lg:flex-row">
+      <div className="absolute inset-0 pt-16 flex flex-col-reverse lg:flex-row">
         
-        {/* Lado Esquerdo - Textos da Escola */}
-        <div className="relative w-full lg:w-1/2 h-1/2 lg:h-full flex items-center justify-center bg-gradient-to-br from-gray-50 to-white z-10">
+        {/* Lado Esquerdo (Desktop) / Embaixo (Mobile) - Textos da Escola */}
+        <div className="relative w-full lg:w-1/2 h-auto py-8 lg:py-0 lg:h-full flex items-center justify-center bg-gradient-to-br from-gray-50 to-white z-10">
           <div className="text-center px-8 md:px-16 lg:px-20">
-            <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-gray-900 font-bold mb-4 leading-tight">
-              Ubiratan School
-            </h1>
-            <div className="w-24 h-1 bg-gray-900 mx-auto mb-6"></div>
-            <p className="text-gray-600 text-sm md:text-base lg:text-lg max-w-md mx-auto italic font-light leading-relaxed mb-8">
+            <p className="text-gray-600 text-sm md:text-base lg:text-lg max-w-md mx-auto italic font-light leading-relaxed mb-6 lg:mb-8">
               "Do zero ao avançado com metodologia prática e foco no mercado real"
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -861,8 +857,8 @@ const SchoolHero = () => {
           </div>
         </div>
 
-        {/* Lado Direito - Carrossel de trabalhos dos alunos */}
-        <div className="relative w-full lg:w-1/2 h-1/2 lg:h-full">
+        {/* Lado Direito (Desktop) / Em Cima (Mobile) - Carrossel de trabalhos dos alunos */}
+        <div className="relative w-full lg:w-1/2 h-[60vh] lg:h-full">
           {studentWorksImages.map((img, index) => (
             <div
               key={index}
