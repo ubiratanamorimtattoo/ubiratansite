@@ -1163,20 +1163,34 @@ const UbiratanSchoolSection = () => {
 
 // Main Landing Page Component
 const LandingPage = () => {
+  const [isSchoolMode, setIsSchoolMode] = useState(false);
+
   return (
-    <div className="min-h-screen bg-black">
-      <Header />
-      <main>
-        <HeroSection />
-        <TattooCategories />
-        <StylesCarousel />
-        <TattooSchool />
-        <AboutSection />
-        <LocationSection />
-        <Tour360Section />
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
+    <div className={`min-h-screen ${isSchoolMode ? 'bg-white' : 'bg-black'}`}>
+      <Header isSchoolMode={isSchoolMode} setIsSchoolMode={setIsSchoolMode} />
+      
+      {/* Dark Portfolio Mode */}
+      {!isSchoolMode && (
+        <>
+          <main>
+            <HeroSection />
+            <TattooCategories />
+            <StylesCarousel />
+            <TattooSchool />
+            <AboutSection />
+            <LocationSection />
+            <Tour360Section />
+          </main>
+          <Footer />
+        </>
+      )}
+
+      {/* School Mode */}
+      {isSchoolMode && (
+        <UbiratanSchoolSection />
+      )}
+
+      <FloatingWhatsApp isSchoolMode={isSchoolMode} />
     </div>
   );
 };
