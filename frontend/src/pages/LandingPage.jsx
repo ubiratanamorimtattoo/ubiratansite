@@ -1232,8 +1232,13 @@ const UbiratanSchoolSection = () => {
 };
 
 // Main Landing Page Component
-const LandingPage = () => {
-  const [isSchoolMode, setIsSchoolMode] = useState(false);
+const LandingPage = ({ isSchoolRoute = false }) => {
+  const [isSchoolMode, setIsSchoolMode] = useState(isSchoolRoute);
+
+  // Sync state with route on mount
+  useEffect(() => {
+    setIsSchoolMode(isSchoolRoute);
+  }, [isSchoolRoute]);
 
   return (
     <div className={`min-h-screen ${isSchoolMode ? 'bg-white' : 'bg-black'}`}>
