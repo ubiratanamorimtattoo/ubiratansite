@@ -806,6 +806,8 @@ const FloatingWhatsApp = ({ isSchoolMode }) => {
 
 // School Hero Section
 const SchoolHero = () => {
+  const [currentImage, setCurrentImage] = useState(0);
+  
   const schoolBannerImages = [
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/i1pf2bep_IMG_2363.jpg",
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/8xvyngzr_IMG_2367.jpg",
@@ -815,27 +817,39 @@ const SchoolHero = () => {
     "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/o9nijzai_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg"
   ];
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % schoolBannerImages.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [schoolBannerImages.length]);
+
   return (
-    <section className="pt-20 bg-white">
-      {/* Grid de Imagens */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-0">
+    <section className="pt-16 bg-white">
+      {/* Carrossel de uma imagem */}
+      <div className="relative h-[50vh] md:h-[60vh] lg:h-[70vh] w-full overflow-hidden">
         {schoolBannerImages.map((img, index) => (
-          <div key={index} className="aspect-square overflow-hidden">
+          <div
+            key={index}
+            className={`absolute inset-0 transition-opacity duration-1000 ${
+              index === currentImage ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
             <img
               src={img}
               alt={`Escola ${index + 1}`}
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover"
             />
           </div>
         ))}
       </div>
       
       {/* Texto pequeno centralizado */}
-      <div className="py-8 text-center">
-        <p className="text-xs text-gray-400 uppercase tracking-widest mb-2">
+      <div className="py-6 text-center">
+        <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">
           Formação Profissional
         </p>
-        <h1 className="text-sm md:text-base text-gray-600 font-light">
+        <h1 className="text-xs md:text-sm text-gray-500 font-light">
           Do zero ao avançado com metodologia prática e foco no mercado real
         </h1>
       </div>
