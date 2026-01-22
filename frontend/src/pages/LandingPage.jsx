@@ -822,12 +822,15 @@ const SchoolHero = () => {
   
   // Carrossel de trabalhos dos alunos (lado direito)
   const studentWorksImages = [
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/v8p6rz04_2.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/htt0mdj3_3.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/dv7a1dw9_11.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/kgovopdq_22222222.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/bs23vccm_WhatsApp%20Image%202026-01-16%20at%2015.55.111.jpeg",
-    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/zpqihdko_WhatsApp%20Image%202026-01-16%20at%2015.55.112.jpeg"
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/juuqm99t_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_44_50.png",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/w9mxp982_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_41_27.png",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/lnmocvve_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_40_18.png",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/m4jh4rt0_2.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2h6fo7uo_3.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/5lkegrd9_4.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2p8i12nk_11.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/pz9a8wlp_111.jpeg",
+    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/c7m6cp80_22222222.jpeg"
   ];
 
   useEffect(() => {
