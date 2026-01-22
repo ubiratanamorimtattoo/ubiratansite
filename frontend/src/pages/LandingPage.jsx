@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Menu, X, ChevronLeft, ChevronRight, MapPin, Phone, Mail, Instagram, Facebook, MessageCircle, Play, ExternalLink } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import {
@@ -17,6 +18,7 @@ import {
 const Header = ({ isSchoolMode, setIsSchoolMode }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,8 +37,15 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
   };
 
   const toggleSchoolMode = () => {
-    setIsSchoolMode(!isSchoolMode);
+    const newMode = !isSchoolMode;
+    setIsSchoolMode(newMode);
     window.scrollTo(0, 0);
+    // Update URL
+    if (newMode) {
+      navigate('/escola');
+    } else {
+      navigate('/');
+    }
   };
 
   return (
