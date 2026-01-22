@@ -901,7 +901,7 @@ const SchoolHero = () => {
             </div>
           ))}
           {/* Gradiente para suavizar a transição */}
-          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white to-transparent hidden lg:block" />
+          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-black to-transparent hidden lg:block" />
         </div>
       </div>
     </section>
@@ -917,14 +917,14 @@ const SchoolResults = () => {
   ].filter(item => item.image);
 
   return (
-    <section className="py-16 md:py-24 bg-gray-50">
+    <section className="py-16 md:py-24 bg-gray-900">
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+          <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">
             Resultados dos Alunos
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-400 max-w-2xl mx-auto">
             Veja o que nossos alunos conquistaram após a formação
           </p>
         </div>
@@ -932,7 +932,7 @@ const SchoolResults = () => {
         {/* Results Grid */}
         <div className="grid md:grid-cols-3 gap-8">
           {studentResults.map((student) => (
-            <div key={student.id} className="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div key={student.id} className="bg-black rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-800">
               <div className="aspect-square overflow-hidden">
                 <img
                   src={student.image}
@@ -941,7 +941,7 @@ const SchoolResults = () => {
                 />
               </div>
               <div className="p-6 text-center">
-                <h3 className="font-serif text-xl text-gray-900 mb-2">{student.name}</h3>
+                <h3 className="font-serif text-xl text-white mb-2">{student.name}</h3>
                 <p className="text-gray-500 text-sm">Resultado após o curso</p>
               </div>
             </div>
@@ -955,7 +955,7 @@ const SchoolResults = () => {
 // School About Section
 const SchoolAbout = () => {
   return (
-    <section id="school-about" className="py-16 md:py-24 bg-white">
+    <section id="school-about" className="py-16 md:py-24 bg-black">
       <div className="container-custom">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Image */}
