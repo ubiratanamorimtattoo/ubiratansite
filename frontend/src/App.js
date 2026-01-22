@@ -8,6 +8,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/escola" element={<LandingPage isSchoolRoute={true} />} />
         </Routes>
       </BrowserRouter>
     </div>
