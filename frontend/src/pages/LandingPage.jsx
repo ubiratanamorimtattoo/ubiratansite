@@ -906,10 +906,10 @@ const StudentCard = ({ name, images, currentImage }) => (
           key={index}
           src={img}
           alt={`Trabalho de ${name}`}
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
             index === currentImage ? 'opacity-100' : 'opacity-0'
           }`}
-          style={{ objectPosition: 'center 30%' }}
+          style={{ objectPosition: 'center center' }}
         />
       ))}
     </div>
