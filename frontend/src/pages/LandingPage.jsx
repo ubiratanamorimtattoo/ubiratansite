@@ -923,9 +923,13 @@ const SchoolResults = () => {
     { 
       id: 3, 
       name: "Aluno 3", 
-      images: [] // Aguardando imagens
+      images: [
+        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2p8i12nk_11.jpeg",
+        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/pz9a8wlp_111.jpeg",
+        "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/c7m6cp80_22222222.jpeg"
+      ]
     },
-  ].filter(item => item.images.length > 0);
+  ];
 
   useEffect(() => {
     const timer = setInterval(() => {
