@@ -920,9 +920,9 @@ const StudentCard = ({ name, images, currentImage }) => {
           </div>
         ))}
       </div>
-      <div className="p-6 text-center">
-        <h3 className="font-serif text-xl text-white mb-2">{name}</h3>
-        <p className="text-gray-400 text-sm">Resultado após o curso</p>
+      <div className="p-6 text-center bg-white">
+        <h3 className="font-serif text-xl text-black mb-2">{name}</h3>
+        <p className="text-gray-600 text-sm">Resultado após o curso</p>
       </div>
     </div>
   );
