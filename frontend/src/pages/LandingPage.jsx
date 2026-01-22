@@ -806,67 +806,38 @@ const FloatingWhatsApp = ({ isSchoolMode }) => {
 
 // School Hero Section
 const SchoolHero = () => {
-  const [currentImage, setCurrentImage] = useState(0);
-  
-  const schoolImages = [
-    studentWorks[0]?.image,
-    studentWorks[1]?.image,
-    studentWorks[2]?.image,
-  ].filter(Boolean);
-
-  useEffect(() => {
-    if (schoolImages.length > 0) {
-      const timer = setInterval(() => {
-        setCurrentImage((prev) => (prev + 1) % schoolImages.length);
-      }, 4000);
-      return () => clearInterval(timer);
-    }
-  }, [schoolImages.length]);
+  const schoolBannerImages = [
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/i1pf2bep_IMG_2363.jpg",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/8xvyngzr_IMG_2367.jpg",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/nocaoxu8_WhatsApp%20Image%202024-10-31%20at%2019.49.01%20%281%29.jpg",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/n9aw6hkq_2.jpeg",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/rzwbozhk_11.jpeg",
+    "https://customer-assets.emergentagent.com/job_19ea5acf-a0bd-410d-ba59-3e2b00d198ba/artifacts/o9nijzai_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg"
+  ];
 
   return (
-    <section className="pt-24 pb-16 md:pt-32 md:pb-24 bg-white">
-      <div className="container-custom">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left - Text Content */}
-          <div className="text-center lg:text-left">
-            <span className="text-gray-500 uppercase tracking-widest text-sm mb-4 block">
-              Formação Profissional
-            </span>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 mb-6 leading-tight">
-              Formação Profissional em Tatuagem
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-600 font-light mb-8">
-              Do zero ao avançado com metodologia prática e foco no mercado real
-            </p>
-            <Button
-              onClick={() => {
-                const element = document.querySelector('#school-about');
-                if (element) element.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="bg-gray-900 text-white hover:bg-gray-800 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
-            >
-              Conheça o Curso
-            </Button>
+    <section className="pt-20 bg-white">
+      {/* Grid de Imagens */}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-0">
+        {schoolBannerImages.map((img, index) => (
+          <div key={index} className="aspect-square overflow-hidden">
+            <img
+              src={img}
+              alt={`Escola ${index + 1}`}
+              className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
           </div>
-
-          {/* Right - Image Carousel */}
-          <div className="relative h-[400px] md:h-[500px] overflow-hidden rounded-lg shadow-2xl">
-            {schoolImages.map((img, index) => (
-              <div
-                key={index}
-                className={`absolute inset-0 transition-opacity duration-1000 ${
-                  index === currentImage ? 'opacity-100' : 'opacity-0'
-                }`}
-              >
-                <img
-                  src={img}
-                  alt={`Ambiente de aula ${index + 1}`}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
+      </div>
+      
+      {/* Texto pequeno centralizado */}
+      <div className="py-8 text-center">
+        <p className="text-xs text-gray-400 uppercase tracking-widest mb-2">
+          Formação Profissional
+        </p>
+        <h1 className="text-sm md:text-base text-gray-600 font-light">
+          Do zero ao avançado com metodologia prática e foco no mercado real
+        </h1>
       </div>
     </section>
   );
