@@ -899,7 +899,9 @@ const SchoolHero = () => {
 
 // School Student Results Section
 const SchoolResults = () => {
-  const [currentImages, setCurrentImages] = useState({ 1: 0, 2: 0, 3: 0 });
+  const [currentImage1, setCurrentImage1] = useState(0);
+  const [currentImage2, setCurrentImage2] = useState(0);
+  const [currentImage3, setCurrentImage3] = useState(0);
 
   const studentResults = [
     { 
@@ -909,7 +911,8 @@ const SchoolResults = () => {
         "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/eflwt8a4_WhatsApp%20Image%202026-01-16%20at%2015.55.11.jpeg",
         "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f6qflwuu_WhatsApp%20Image%202026-01-16%20at%2015.55.111.jpeg",
         "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/f98bv8n5_WhatsApp%20Image%202026-01-16%20at%2015.55.112.jpeg"
-      ]
+      ],
+      currentImage: currentImage1
     },
     { 
       id: 2, 
@@ -918,7 +921,8 @@ const SchoolResults = () => {
         "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/m4jh4rt0_2.jpeg",
         "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2h6fo7uo_3.jpeg",
         "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/5lkegrd9_4.jpeg"
-      ]
+      ],
+      currentImage: currentImage2
     },
     { 
       id: 3, 
@@ -927,21 +931,16 @@ const SchoolResults = () => {
         "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2p8i12nk_11.jpeg",
         "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/pz9a8wlp_111.jpeg",
         "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/c7m6cp80_22222222.jpeg"
-      ]
+      ],
+      currentImage: currentImage3
     },
   ];
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentImages(prev => {
-        const newState = { ...prev };
-        studentResults.forEach(student => {
-          if (student.images.length > 1) {
-            newState[student.id] = (prev[student.id] + 1) % student.images.length;
-          }
-        });
-        return newState;
-      });
+      setCurrentImage1(prev => (prev + 1) % 3);
+      setCurrentImage2(prev => (prev + 1) % 3);
+      setCurrentImage3(prev => (prev + 1) % 3);
     }, 3000);
     return () => clearInterval(timer);
   }, []);
