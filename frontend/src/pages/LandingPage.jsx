@@ -77,7 +77,7 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
               : 'bg-white text-black hover:bg-gray-100'
           }`}
         >
-          {isSchoolMode ? '🌑 Voltar ao Portfólio' : '🎓 Ubiratan School'}
+          {isSchoolMode ? '🌑 Voltar ao Ubiratan Tattoo Studio' : '🎓 Ubiratan School'}
         </button>
 
         {/* Mobile Menu Button */}
