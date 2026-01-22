@@ -14,7 +14,7 @@ import {
 } from '../data/mock';
 
 // Header Component
-const Header = () => {
+const Header = ({ isSchoolMode, setIsSchoolMode }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -34,26 +34,56 @@ const Header = () => {
     setIsMenuOpen(false);
   };
 
+  const toggleSchoolMode = () => {
+    setIsSchoolMode(!isSchoolMode);
+    window.scrollTo(0, 0);
+  };
+
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-black/95 backdrop-blur-sm' : 'bg-transparent'}`}>
-      <div className="container-custom flex items-center justify-center py-4">
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      isSchoolMode 
+        ? 'bg-white shadow-md' 
+        : isScrolled ? 'bg-black/95 backdrop-blur-sm' : 'bg-transparent'
+    }`}>
+      <div className="container-custom flex items-center justify-between py-4">
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8" translate="no">
-          {navigationLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => scrollToSection(link.href)}
-              className="text-white/80 hover:text-white text-sm uppercase tracking-widest transition-colors duration-300 notranslate"
-            >
-              {link.label}
-            </button>
-          ))}
-        </nav>
+        {!isSchoolMode && (
+          <nav className="hidden lg:flex items-center gap-8 flex-1 justify-center" translate="no">
+            {navigationLinks.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => scrollToSection(link.href)}
+                className="text-white/80 hover:text-white text-sm uppercase tracking-widest transition-colors duration-300 notranslate"
+              >
+                {link.label}
+              </button>
+            ))}
+          </nav>
+        )}
+
+        {/* School Mode Navigation */}
+        {isSchoolMode && (
+          <div className="hidden lg:flex items-center gap-8 flex-1">
+            <span className="font-serif text-2xl text-gray-900 font-bold">Ubiratan School</span>
+          </div>
+        )}
+
+        {/* Toggle School Mode Button */}
+        <button
+          onClick={toggleSchoolMode}
+          className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+            isSchoolMode
+              ? 'bg-gray-900 text-white hover:bg-gray-800'
+              : 'bg-white text-black hover:bg-gray-100'
+          }`}
+        >
+          {isSchoolMode ? '🌑 Voltar ao Portfólio' : '🎓 Ubiratan School'}
+        </button>
 
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="lg:hidden text-white p-2"
+          className={`lg:hidden p-2 ${isSchoolMode ? 'text-gray-900' : 'text-white'}`}
           aria-label="Toggle menu"
         >
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -61,19 +91,21 @@ const Header = () => {
       </div>
 
       {/* Mobile Navigation */}
-      <div className={`lg:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-sm transition-all duration-300 overflow-hidden ${isMenuOpen ? 'max-h-screen' : 'max-h-0'}`}>
-        <nav className="container-custom py-6 flex flex-col gap-4" translate="no">
-          {navigationLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => scrollToSection(link.href)}
-              className="text-white/80 hover:text-white text-left py-2 uppercase tracking-widest transition-colors duration-300 notranslate"
-            >
-              {link.label}
-            </button>
-          ))}
-        </nav>
-      </div>
+      {!isSchoolMode && (
+        <div className={`lg:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-sm transition-all duration-300 overflow-hidden ${isMenuOpen ? 'max-h-screen' : 'max-h-0'}`}>
+          <nav className="container-custom py-6 flex flex-col gap-4" translate="no">
+            {navigationLinks.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => scrollToSection(link.href)}
+                className="text-white/80 hover:text-white text-left py-2 uppercase tracking-widest transition-colors duration-300 notranslate"
+              >
+                {link.label}
+              </button>
+            ))}
+          </nav>
+        </div>
+      )}
     </header>
   );
 };
