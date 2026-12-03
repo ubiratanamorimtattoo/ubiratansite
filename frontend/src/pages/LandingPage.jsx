@@ -1,7 +1,11 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronLeft, ChevronRight, MapPin, Phone, Mail, Instagram, Facebook, MessageCircle, Play, ExternalLink } from 'lucide-react';
 import { Button } from '../components/ui/button';
+import FadeSlides from '../components/FadeSlides';
+import { useInView } from '../hooks/useInView';
+import { useAutoAdvance } from '../hooks/useAutoAdvance';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import {
   heroData,
   tattooCategories,
@@ -13,6 +17,7 @@ import {
   contactData,
   navigationLinks
 } from '../data/mock';
+import { artists } from '../data/artists';
 
 // Header Component
 const Header = ({ isSchoolMode, setIsSchoolMode }) => {
@@ -24,7 +29,8 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -49,10 +55,10 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
   };
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <header className={`fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300 ${
       isScrolled ? 'bg-black/95 backdrop-blur-sm' : 'bg-transparent'
     }`}>
-      <div className="container-custom flex items-center justify-between py-4">
+      <div className="container-custom flex items-center justify-between">
         {/* Desktop Navigation */}
         {!isSchoolMode && (
           <nav className="hidden lg:flex items-center gap-8 flex-1 justify-center" translate="no">
@@ -133,62 +139,45 @@ const Header = ({ isSchoolMode, setIsSchoolMode }) => {
 
 // Hero Section Component
 const HeroSection = () => {
-  const [currentTattoo, setCurrentTattoo] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTattoo((prev) => (prev + 1) % heroData.tattooWorks.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
+  const [sectionRef, inView] = useInView('0px');
+  const [currentTattoo] = useAutoAdvance(heroData.tattooWorks.length, 3000, inView);
 
   return (
-    <section id="home" className="relative h-screen w-full overflow-hidden bg-black">
-      {/* Mobile Layout - Tattoos carousel only */}
-      <div className="lg:hidden absolute inset-0">
-        {heroData.tattooWorks.map((img, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 transition-opacity duration-1000 ${index === currentTattoo ? 'opacity-100' : 'opacity-0'}`}
-          >
-            <img
-              src={img}
-              alt={`Trabalho ${index + 1}`}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-black/40" />
-          </div>
-        ))}
-      </div>
-
-      {/* Desktop Layout - Two columns */}
-      <div className="hidden lg:flex absolute inset-0">
-        {/* Lado Esquerdo - Foto do Ubiratan */}
-        <div className="relative w-1/2 h-full">
+    <section ref={sectionRef} id="home" className="relative h-screen w-full overflow-hidden bg-black">
+      {/* Lado Esquerdo (só no desktop) - Foto do Ubiratan.
+          Não é montada no celular, para a foto nem ser baixada lá. */}
+      {isDesktop && (
+        <div className="absolute inset-y-0 left-0 w-1/2">
           <img
-            src={heroData.image}
+            {...heroData.image}
+            sizes="50vw"
             alt={heroData.title}
+            fetchPriority="high"
             className="w-full h-full object-cover object-top brightness-110"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black" />
         </div>
+      )}
 
-        {/* Lado Direito - Carrossel de Tattoos */}
-        <div className="absolute right-0 top-0 w-1/2 h-full">
-          {heroData.tattooWorks.map((img, index) => (
-            <div
-              key={index}
-              className={`absolute inset-0 transition-opacity duration-1000 ${index === currentTattoo ? 'opacity-100' : 'opacity-0'}`}
-            >
+      {/* Carrossel de Tattoos - tela cheia no celular, metade direita no desktop */}
+      <div className="absolute inset-0 lg:left-1/2">
+        <FadeSlides
+          count={heroData.tattooWorks.length}
+          index={currentTattoo}
+          renderSlide={(i) => (
+            <>
               <img
-                src={img}
-                alt={`Trabalho ${index + 1}`}
+                {...heroData.tattooWorks[i]}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                alt={`Trabalho ${i + 1}`}
+                fetchPriority={i === 0 ? 'high' : 'auto'}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-black/30" />
-            </div>
-          ))}
-        </div>
+              <div className="absolute inset-0 bg-black/40 lg:bg-black/30" />
+            </>
+          )}
+        />
       </div>
 
       {/* Gradiente inferior */}
@@ -212,7 +201,6 @@ const HeroSection = () => {
 // Tattoo Gallery Grid Component
 const TattooCategories = () => {
   const [selectedTattoo, setSelectedTattoo] = useState(null);
-  const [showMore, setShowMore] = useState(false);
 
   const openModal = (item) => {
     if (item.instagramUrl) {
@@ -232,9 +220,6 @@ const TattooCategories = () => {
     return `${cleanUrl}embed/captioned/`;
   };
 
-  // Separar as primeiras 6 tattoos e as adicionais
-  const mainTattoos = tattooCategories.slice(0, 6);
-  const moreTattoos = tattooCategories.slice(6);
 
   return (
     <section id="estilos" className="py-24 md:py-32 bg-black">
@@ -244,9 +229,9 @@ const TattooCategories = () => {
           <h2 className="font-serif text-3xl md:text-5xl text-white">Nossos Trabalhos</h2>
         </div>
 
-        {/* Main Gallery Grid - First 6 */}
+        {/* Gallery Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-          {mainTattoos.map((item) => (
+          {tattooCategories.map((item) => (
             <div
               key={item.id}
               className="group relative overflow-hidden cursor-pointer bg-gray-900"
@@ -255,8 +240,11 @@ const TattooCategories = () => {
               {/* Image */}
               <div className="aspect-[3/4] overflow-hidden">
                 <img
-                  src={item.image}
+                  {...item.image}
+                  sizes="(min-width: 768px) 50vw, 75vw"
                   alt={`Tatuagem ${item.id}`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover scale-[1.6] group-hover:scale-[1.7] transition-transform duration-700"
                 />
               </div>
@@ -280,57 +268,6 @@ const TattooCategories = () => {
             </div>
           ))}
         </div>
-
-        {/* Ver Mais Button */}
-        {moreTattoos.length > 0 && !showMore && (
-          <div className="text-center mt-12">
-            <Button
-              onClick={() => setShowMore(true)}
-              className="bg-white text-black hover:bg-white/90 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
-            >
-              Ver Mais
-            </Button>
-          </div>
-        )}
-
-        {/* Additional Tattoos Grid */}
-        {showMore && moreTattoos.length > 0 && (
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mt-6">
-            {moreTattoos.map((item) => (
-              <div
-                key={item.id}
-                className="group relative overflow-hidden cursor-pointer bg-gray-900"
-                onClick={() => openModal(item)}
-              >
-                {/* Image */}
-                <div className="aspect-[3/4] overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={`Tatuagem ${item.id}`}
-                    className="w-full h-full object-cover scale-[1.6] group-hover:scale-[1.7] transition-transform duration-700"
-                  />
-                </div>
-
-                {/* Overlay with button - only visible on hover */}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100">
-                  {item.instagramUrl && (
-                    <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                      <Button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openModal(item);
-                        }}
-                        className="bg-white text-black hover:bg-white/90 px-6 py-3 text-xs uppercase tracking-widest rounded-none"
-                      >
-                        Ver Mais
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Modal */}
@@ -386,33 +323,86 @@ const TattooCategories = () => {
   );
 };
 
+// Artists Section Component
+const ArtistsSection = () => {
+  const navigate = useNavigate();
+
+  if (artists.length === 0) return null;
+
+  return (
+    <section id="artistas" className="py-24 md:py-32 bg-black">
+      <div className="container-custom">
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <h2 className="font-serif text-3xl md:text-5xl text-white mb-4">Nossos Artistas</h2>
+          <p className="text-white/60">Escolha um artista para conhecer o trabalho dele</p>
+        </div>
+
+        {/* Artists Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          {artists.map((artist) => (
+            <button
+              key={artist.slug}
+              type="button"
+              onClick={() => navigate(`/artistas/${artist.slug}`)}
+              className="group relative block w-full aspect-[3/4] overflow-hidden bg-gray-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              aria-label={`Ver trabalhos de ${artist.name}`}
+            >
+              {/* Face photo */}
+              <img
+                src={artist.perfil}
+                alt={artist.name}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+              />
+
+              {/* Tattooing photo - fades in on hover when it exists */}
+              {artist.tatuando && (
+                <img
+                  src={artist.tatuando}
+                  alt={`${artist.name} tatuando`}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                />
+              )}
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
+
+              {/* Name */}
+              <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6">
+                <h3 className="font-serif text-lg md:text-2xl text-white leading-tight">{artist.name}</h3>
+                {artist.estilo && (
+                  <p className="text-white/60 text-xs md:text-sm mt-1">{artist.estilo}</p>
+                )}
+                <span className="inline-flex items-center gap-1 mt-2 md:mt-3 text-[10px] md:text-xs uppercase tracking-widest text-white/60 group-hover:text-white transition-colors">
+                  Ver trabalhos <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 // Styles Carousel Component
 const StylesCarousel = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [sectionRef, inView] = useInView();
+  const [currentIndex, setCurrentIndex] = useAutoAdvance(tattooStyles.length, 4000, inView);
 
-  const nextSlide = useCallback(() => {
-    if (tattooStyles.length > 0) {
-      setCurrentIndex((prev) => (prev + 1) % tattooStyles.length);
-    }
-  }, []);
-
-  const prevSlide = () => {
-    if (tattooStyles.length > 0) {
-      setCurrentIndex((prev) => (prev - 1 + tattooStyles.length) % tattooStyles.length);
-    }
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev + 1) % tattooStyles.length);
   };
 
-  useEffect(() => {
-    if (tattooStyles.length > 0) {
-      const timer = setInterval(nextSlide, 4000);
-      return () => clearInterval(timer);
-    }
-  }, [nextSlide]);
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev - 1 + tattooStyles.length) % tattooStyles.length);
+  };
 
   if (tattooStyles.length === 0) return null;
 
   return (
-    <section className="py-16 md:py-24 bg-black">
+    <section ref={sectionRef} className="py-16 md:py-24 bg-black">
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center mb-12">
@@ -434,8 +424,11 @@ const StylesCarousel = () => {
                 }`}
               >
                 <img
-                  src={style.image}
+                  {...style.image}
+                  sizes="(min-width: 896px) 896px, 100vw"
                   alt={style.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
@@ -456,21 +449,25 @@ const StylesCarousel = () => {
             ))}
           </div>
 
-          {/* Navigation Arrows */}
-          <button
-            onClick={prevSlide}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2 z-10"
-            aria-label="Estilo anterior"
-          >
-            <ChevronLeft size={40} />
-          </button>
-          <button
-            onClick={nextSlide}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2 z-10"
-            aria-label="Próximo estilo"
-          >
-            <ChevronRight size={40} />
-          </button>
+          {/* Navigation Arrows - only when there is more than one style */}
+          {tattooStyles.length > 1 && (
+            <>
+              <button
+                onClick={prevSlide}
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2 z-10"
+                aria-label="Estilo anterior"
+              >
+                <ChevronLeft size={40} />
+              </button>
+              <button
+                onClick={nextSlide}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors p-2 z-10"
+                aria-label="Próximo estilo"
+              >
+                <ChevronRight size={40} />
+              </button>
+            </>
+          )}
         </div>
       </div>
     </section>
@@ -479,39 +476,32 @@ const StylesCarousel = () => {
 
 // Tattoo School Section Component
 const TattooSchool = () => {
-  const [currentWork, setCurrentWork] = useState(0);
-
-  const nextWork = useCallback(() => {
-    setCurrentWork((prev) => (prev + 1) % studentWorks.length);
-  }, []);
-
-  useEffect(() => {
-    const timer = setInterval(nextWork, 3000);
-    return () => clearInterval(timer);
-  }, [nextWork]);
+  const [sectionRef, inView] = useInView();
+  const [currentWork] = useAutoAdvance(studentWorks.length, 3000, inView);
 
   return (
-    <section id="escola" className="py-24 md:py-32 bg-black">
+    <section ref={sectionRef} id="escola" className="py-24 md:py-32 bg-black">
       <div className="container-custom">
         {/* Main Layout */}
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Left - Carousel rotating like banner */}
           <div className="w-full lg:w-1/2">
             <div className="relative h-[400px] md:h-[500px] lg:h-[600px]">
-              {studentWorks.map((work, index) => (
-                <div
-                  key={work.id}
-                  className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 ${
-                    index === currentWork ? 'opacity-100' : 'opacity-0'
-                  }`}
-                >
+              <FadeSlides
+                count={studentWorks.length}
+                index={currentWork}
+                slideClassName="flex items-center justify-center"
+                renderSlide={(i) => (
                   <img
-                    src={work.image}
-                    alt={`Trabalho do aluno ${index + 1}`}
+                    {...studentWorks[i].image}
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    alt={`Trabalho do aluno ${i + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     className="max-w-full max-h-full object-contain rounded-lg"
                   />
-                </div>
-              ))}
+                )}
+              />
             </div>
           </div>
 
@@ -557,8 +547,11 @@ const AboutSection = () => {
           <div className="relative">
             <div className="aspect-[4/5] overflow-hidden">
               <img
-                src={aboutData.image}
+                {...aboutData.image}
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 alt="Ubiratan Amorim"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -818,427 +811,41 @@ const FloatingWhatsApp = ({ isSchoolMode }) => {
   );
 };
 
-// ============================================
-// UBIRATAN SCHOOL SECTION - MODO ESCOLA
-// ============================================
-
-// School Hero Section
-const SchoolHero = () => {
-  const [currentImage, setCurrentImage] = useState(0);
-  
-  // Carrossel de trabalhos dos alunos (lado direito)
-  const studentWorksImages = [
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/juuqm99t_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_44_50.png",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/w9mxp982_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_41_27.png",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/lnmocvve_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_40_18.png",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/m4jh4rt0_2.jpeg",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2h6fo7uo_3.jpeg",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/5lkegrd9_4.jpeg",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2p8i12nk_11.jpeg",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/pz9a8wlp_111.jpeg",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/c7m6cp80_22222222.jpeg"
-  ];
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % studentWorksImages.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [studentWorksImages.length]);
-
-  return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-black" data-testid="school-hero">
-      {/* Layout com duas colunas */}
-      <div className="absolute inset-0 flex flex-col-reverse lg:flex-row">
-        
-        {/* Lado Esquerdo (Desktop) / Embaixo (Mobile) - Textos da Escola */}
-        <div className="relative w-full lg:w-1/2 h-auto py-8 lg:py-0 lg:h-full flex items-center justify-center bg-black z-10">
-          <div className="text-center px-8 md:px-16 lg:px-20">
-            <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-white font-bold mb-4 leading-tight">
-              Ubiratan School
-            </h1>
-            <div className="w-24 h-1 bg-white mx-auto mb-6"></div>
-            <p className="text-gray-300 text-sm md:text-base lg:text-lg max-w-md mx-auto italic font-light leading-relaxed mb-6 lg:mb-8">
-              "Do zero ao avançado com metodologia prática e foco no mercado real"
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="#school-about" 
-                className="px-8 py-3 bg-white text-black font-medium rounded-full hover:bg-gray-200 transition-colors duration-300"
-                data-testid="school-hero-cta"
-              >
-                Conheça o Curso
-              </a>
-              <a 
-                href="https://wa.me/5511934633755" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="px-8 py-3 border-2 border-white text-white font-medium rounded-full hover:bg-white hover:text-black transition-colors duration-300"
-                data-testid="school-hero-whatsapp"
-              >
-                Fale Conosco
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Lado Direito (Desktop) / Em Cima (Mobile) - Carrossel de trabalhos dos alunos */}
-        <div className="relative w-full lg:w-1/2 h-[60vh] lg:h-full">
-          {studentWorksImages.map((img, index) => (
-            <div
-              key={index}
-              className={`absolute inset-0 transition-opacity duration-1000 ${
-                index === currentImage ? 'opacity-100' : 'opacity-0'
-              }`}
-            >
-              <img
-                src={img}
-                alt={`Trabalho de aluno ${index + 1}`}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          ))}
-          {/* Gradiente para suavizar a transição */}
-          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-black to-transparent hidden lg:block" />
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// Student Card Component with Carousel
-const StudentCard = ({ name, images, currentImage }) => {
-  return (
-    <div className="bg-black rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-white/20">
-      <div className="aspect-square overflow-hidden relative">
-        {images.map((img, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
-              index === currentImage ? 'opacity-100 z-10' : 'opacity-0 z-0'
-            }`}
-          >
-            <img
-              src={img}
-              alt={`Trabalho de ${name}`}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        ))}
-      </div>
-      <div className="p-6 text-center bg-white">
-        <h3 className="font-serif text-xl text-black mb-2">{name}</h3>
-        <p className="text-gray-600 text-sm">Resultado após o curso</p>
-      </div>
-    </div>
-  );
-};
-
-// School Student Results Section
-const SchoolResults = () => {
-  const [tick, setTick] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTick(prev => prev + 1);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const aluno1Images = [
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/juuqm99t_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_44_50.png",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/w9mxp982_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_41_27.png",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/lnmocvve_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_40_18.png"
-  ];
-  
-  const aluno2Images = [
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/m4jh4rt0_2.jpeg",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2h6fo7uo_3.jpeg",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/5lkegrd9_4.jpeg"
-  ];
-  
-  const aluno3Images = [
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/2p8i12nk_11.jpeg",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/pz9a8wlp_111.jpeg",
-    "https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/c7m6cp80_22222222.jpeg"
-  ];
-
-  return (
-    <section className="py-16 md:py-24 bg-black">
-      <div className="container-custom">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">
-            Resultados dos Alunos
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Veja o que nossos alunos conquistaram após a formação
-          </p>
-        </div>
-
-        {/* Results Grid */}
-        <div className="grid md:grid-cols-3 gap-8">
-          <StudentCard name="Aluno 1" images={aluno1Images} currentImage={tick % 3} />
-          <StudentCard name="Aluno 2" images={aluno2Images} currentImage={tick % 3} />
-          <StudentCard name="Aluno 3" images={aluno3Images} currentImage={tick % 3} />
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// School About Section
-const SchoolAbout = () => {
-  return (
-    <section id="school-about" className="py-16 md:py-24 bg-black">
-      <div className="container-custom">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Image */}
-          <div className="relative">
-            <div className="aspect-[4/5] overflow-hidden rounded-lg shadow-xl">
-              <img
-                src="https://customer-assets.emergentagent.com/job_dual-theme-site/artifacts/fy2g8zbb_ChatGPT%20Image%2022%20de%20jan.%20de%202026%2C%2005_24_18.png"
-                alt="Ubiratan School"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-
-          {/* Content */}
-          <div className="text-center lg:text-left">
-            <span className="text-gray-500 uppercase tracking-widest text-sm mb-4 block">
-              Sobre a Escola
-            </span>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-white mb-8">
-              Ubiratan School
-            </h2>
-            <div className="space-y-6 text-gray-400">
-              <p className="leading-relaxed">
-                A <strong className="text-white">Ubiratan School</strong> é referência em formação profissional de tatuadores. 
-                Com mais de uma década de experiência no mercado e mais de 30 prêmios em convenções nacionais 
-                e internacionais, oferecemos uma metodologia única e prática.
-              </p>
-              <p className="leading-relaxed">
-                Nossa abordagem vai além da técnica: preparamos você para o mercado real, 
-                com acompanhamento personalizado, desde os fundamentos até técnicas avançadas 
-                de realismo, aquarela, fine line e muito mais.
-              </p>
-              <p className="leading-relaxed">
-                <strong className="text-white">Diferenciais:</strong> Turmas reduzidas, material incluso, 
-                certificação reconhecida, suporte pós-curso e networking com profissionais da área.
-              </p>
-            </div>
-            <div className="mt-10">
-              <Button
-                onClick={() => window.open(`https://api.whatsapp.com/send?phone=5511934633755&text=${encodeURIComponent("Olá! Gostaria de saber mais sobre o curso da Ubiratan School.")}`, '_blank')}
-                className="bg-white text-black hover:bg-gray-200 px-8 py-6 text-sm uppercase tracking-widest rounded-none"
-              >
-                Quero Me Inscrever
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// School Location Section
-const SchoolLocation = () => {
-  return (
-    <section className="py-16 md:py-24 bg-black">
-      <div className="container-custom">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <h2 className="font-serif text-3xl md:text-4xl text-white mb-4">
-            Localização
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Venha nos conhecer pessoalmente
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Address Info */}
-          <div className="space-y-8 text-center lg:text-left">
-            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
-              <div className="p-3 bg-white text-black rounded-lg">
-                <MapPin size={24} />
-              </div>
-              <div>
-                <h3 className="font-serif text-xl text-white mb-2">Endereço</h3>
-                <p className="text-gray-400">{locationData.address}</p>
-                <p className="text-gray-400">{locationData.city}</p>
-                <p className="text-gray-400">{locationData.postalCode}</p>
-              </div>
-            </div>
-
-            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
-              <div className="p-3 bg-white text-black rounded-lg">
-                <Phone size={24} />
-              </div>
-              <div>
-                <h3 className="font-serif text-xl text-white mb-2">Telefone</h3>
-                <p className="text-gray-400">(11) 93463-3755</p>
-              </div>
-            </div>
-
-            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4">
-              <div className="p-3 bg-white text-black rounded-lg">
-                <Mail size={24} />
-              </div>
-              <div>
-                <h3 className="font-serif text-xl text-white mb-2">E-mail</h3>
-                <p className="text-gray-400">Ubiratanschool@gmail.com</p>
-              </div>
-            </div>
-
-            <div className="flex justify-center lg:justify-start">
-              <Button
-                onClick={() => window.open(`https://www.google.com/maps/search/${encodeURIComponent(locationData.fullAddress)}`, '_blank')}
-                className="bg-white text-black hover:bg-gray-200 px-8 py-6 text-sm uppercase tracking-widest rounded-none mt-4"
-              >
-                <ExternalLink size={18} className="mr-2" />
-                Abrir no Google Maps
-              </Button>
-            </div>
-          </div>
-
-          {/* Map */}
-          <div className="h-[400px] rounded-lg overflow-hidden shadow-xl border border-gray-700">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.2!2d-46.5547!3d-23.5614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5fb2c15797a7%3A0x8a1234567890!2sR.%20Prof.%20Jo%C3%A3o%20de%20Oliveira%20Torres%2C%20405%20-%20Jardim%20An%C3%A1lia%20Franco%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2003337-010!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Localização da Escola"
-              className="w-full h-full"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// School Footer
-const SchoolFooter = () => {
-  return (
-    <footer className="py-12 md:py-16 bg-black border-t border-gray-800">
-      <div className="container-custom">
-        <div className="grid md:grid-cols-3 gap-12 md:gap-8">
-          {/* Logo & Description */}
-          <div className="text-center md:text-left">
-            <h3 className="font-serif text-2xl md:text-3xl text-white mb-4">Ubiratan School</h3>
-            <p className="text-gray-400 mb-6">
-              Formando tatuadores profissionais com excelência e dedicação desde 2008.
-            </p>
-            {/* Social Links */}
-            <div className="flex gap-4 justify-center md:justify-start">
-              <a
-                href="https://www.instagram.com/ubiratan_school/"
-                target="_blank"
-                rel="noopener"
-                className="p-3 bg-white text-black hover:bg-gray-200 transition-colors rounded-lg"
-                aria-label="Instagram"
-              >
-                <Instagram size={20} />
-              </a>
-              <a
-                href="https://www.facebook.com/UbiratanTattooStudio"
-                target="_blank"
-                rel="noopener"
-                className="p-3 bg-white text-black hover:bg-gray-200 transition-colors rounded-lg"
-                aria-label="Facebook"
-              >
-                <Facebook size={20} />
-              </a>
-              <a
-                href="https://api.whatsapp.com/send?phone=5511934633755"
-                target="_blank"
-                rel="noopener"
-                className="p-3 bg-white text-black hover:bg-gray-200 transition-colors rounded-lg"
-                aria-label="WhatsApp"
-              >
-                <MessageCircle size={20} />
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div className="text-center md:text-left">
-            <h4 className="font-serif text-lg text-white mb-4">Links Rápidos</h4>
-            <nav className="flex flex-col gap-3">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                Sobre o Curso
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                Resultados dos Alunos
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                Localização
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                Contato
-              </a>
-            </nav>
-          </div>
-
-          {/* Contact Info */}
-          <div className="text-center md:text-left">
-            <h4 className="font-serif text-lg text-white mb-4">Contato</h4>
-            <div className="space-y-3">
-              <p className="text-gray-400 flex items-center gap-2 justify-center md:justify-start">
-                <Phone size={16} />
-                (11) 93463-3755
-              </p>
-              <p className="text-gray-400 flex items-center gap-2 justify-center md:justify-start">
-                <Mail size={16} />
-                Ubiratanschool@gmail.com
-              </p>
-              <p className="text-gray-400 flex items-center gap-2 justify-center md:justify-start">
-                <MapPin size={16} />
-                {locationData.city}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Copyright */}
-        <div className="mt-12 pt-8 border-t border-gray-800 text-center">
-          <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} Ubiratan School – Todos os direitos reservados
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
-};
-
-// Complete School Section Component
-const UbiratanSchoolSection = () => {
-  return (
-    <div className="min-h-screen bg-black">
-      <SchoolHero />
-      <SchoolResults />
-      <SchoolAbout />
-      <SchoolLocation />
-      <SchoolFooter />
-    </div>
-  );
-};
+// School mode lives in its own file, downloaded only when needed
+const loadSchool = () => import('./UbiratanSchool');
+const UbiratanSchoolSection = lazy(loadSchool);
 
 // Main Landing Page Component
 const LandingPage = ({ isSchoolRoute = false }) => {
   const [isSchoolMode, setIsSchoolMode] = useState(isSchoolRoute);
 
+  const location = useLocation();
+
   // Sync state with route on mount
   useEffect(() => {
     setIsSchoolMode(isSchoolRoute);
   }, [isSchoolRoute]);
+
+  // Once the page is idle, fetch the school code in the background so the switch is instant
+  useEffect(() => {
+    const prefetch = () => { loadSchool(); };
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(prefetch, { timeout: 5000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(prefetch, 3000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Scroll to the section in the URL hash (e.g. coming back from an artist page to /#artistas)
+  useEffect(() => {
+    if (!location.hash) return;
+    const timer = setTimeout(() => {
+      const element = document.querySelector(location.hash);
+      if (element) element.scrollIntoView({ behavior: 'instant' });
+    }, 50);
+    return () => clearTimeout(timer);
+  }, [location.hash]);
 
   return (
     <div className={`min-h-screen ${isSchoolMode ? 'bg-white' : 'bg-black'}`}>
@@ -1250,6 +857,7 @@ const LandingPage = ({ isSchoolRoute = false }) => {
           <main>
             <HeroSection />
             <TattooCategories />
+            <ArtistsSection />
             <StylesCarousel />
             <TattooSchool />
             <AboutSection />
@@ -1262,7 +870,9 @@ const LandingPage = ({ isSchoolRoute = false }) => {
 
       {/* School Mode */}
       {isSchoolMode && (
-        <UbiratanSchoolSection />
+        <Suspense fallback={<div className="min-h-screen bg-black" />}>
+          <UbiratanSchoolSection />
+        </Suspense>
       )}
 
       <FloatingWhatsApp isSchoolMode={isSchoolMode} />

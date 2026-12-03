@@ -20,7 +20,19 @@
         Learn how to configure a non-root public URL by running `npm run build`.
         -->
         <title>Ubiratan Studio | Tattoo de Alta Performance</title>
-        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        />
+        <script>
+            // Emergent preview logger: only useful inside the Emergent editor (an iframe),
+            // so regular visitors don't download it or have their requests wrapped by it.
+            if (window.self !== window.top) {
+                document.write('<script src="https://assets.emergent.sh/scripts/emergent-main.js"><\/script>');
+            }
+        </script>
         <!--
         These two scripts have been added for the Visual Edits, please do not edit or remove them
         -->
